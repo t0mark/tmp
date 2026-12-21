@@ -1,0 +1,1678 @@
+# HW1
+
+TODO
+
+### GE (Gaussian Elimination)
+
+- 사용 이유
+    - 가역 행렬
+        - 가역 행렬로 선형 변환하여도 rank가 바뀌지 않음
+    - 전단 변환 : 도형이나 영상의 한쪽 방향을 고정한 채 다른 방향의 좌표값에 비례하여 평행하게 밀어내는 선형 기하학적 변환
+- 가우스 소거법 기하적 해석
+    - 복잡하게 얽힌 선형 구조를 전단 변환으로 정렬해 계층적인 구조로 만듦
+
+### LDU Factorization
+
+- $L$ : Lower triangular matrix
+    - 가우스 소거 과정에서 아래쪽 원소를 없앨 때 사용되는 정보를 담습니다. 즉, 각 행에 다른 행의 몇 배를 더하거나 빼는지와 관련된 정보가 들어갑니다.
+- $D$ : Diagonal matrix
+    - U의 대각성분을 1로 정규화하기 때문에, 상삼각 구조 자체에 관한 정보가 중심이 됩니다.
+- $U$ : Upper triangular matrix
+    - D는 소거 과정에서 나타나는 **pivot의 크기**를 모아놓은 행렬이라고 볼 수 있습니다.
+
+⇒ 소거 정보 x 크기 정보(피벗) x 피벗 정규화한 상삼각 행렬
+
+<aside>
+💡
+
+**pivot** : 다른 원소를 0으로 만드는 기준이 되는 원소
+
+- 피벗의 개수 = rank
+</aside>
+
+- LDU 분해 방법
+    1. 가우스 소거 → U 계산
+    2. 가우스 소거할 때의 사용한 계수를 L로 계산
+    3. U의 대각 성분 빼내기
+- LU 분해
+    - L : Inverse of GE Operation
+    - U : Result of GE
+- LDU 선형 변환 관점의 해석
+    - $Ax = LDUx$
+    - $U$ : 특정 벡터를 상삼각 변환
+        - 뒤쪽 좌표가 앞쪽 좌표들의 영향을 받음
+        - 부분 공간의 계층 구조를 보존
+    - $D$ : 각 좌표 방향의 스케일링
+    - $L$ : 하삼각 변환
+        - 앞쪽 좌표가 뒤쪽 좌표들의 영향을 받음
+        - 부분 공간의 계층 구조를 보존 (상삼각 변환이랑 반대 방향)
+
+### Permutation
+
+- A permutation on $X_n$ set is a **one-to-one & onto fuction** from $X_n \rightarrow X_n$
+- HSA
+- Matrix Notatoin
+    - row permuted version of $I$
+- $PA = LU = LDU$
+- If $A^T = A$, $A = LDL^T$
+
+### Summary
+
+- Given $A$, we from $(A \; | \; I)$ & apply GE on $A$ as well as upper triangle $( I \; | \; B)$, $B = A^{-1}$
+This is called Gauss-Jordan Elimination
+- GJ elimination can be used to solve $Ax = b$, $(A\;|\;b) \rightarrow (I\;|\;c)$
+GE & Back-Substitation, 
+$GA = U \iff A=G^{-1}U = LU$
+$Ax=b \iff LUx = b$, 
+$Ux = Gb = b'$
+
+---
+
+**Definition**
+
+A scalar field $F$ is a set of elements with two binary operation, + and $\cdot$ , called addition and multiplication.
+
+such that
+
+- Closed : $a + b \in F,  \; \forall_{a,b} \in F$
+- Identity : $\exist_0 \in F$ with $a+0 = 0 +a = a, \; \forall_{a,b} \in F$
+- Inverse : $\forall_a \in F, \; \exists (-a) \in F$ such that $a + (-a) = (-a) + a = 0$
+- Associative : $(a+b) +c = a + (b+c),  \; \forall_{a,b} \in F$
+- Commutative : $a+b = b+a,  \; \forall_{a,b} \in F$
+- multiplication도 동일
+- Distributive : $a(b+c) = ab+ac, \; \forall_{a,b} \in F$
+
+Any Field $F$ must contain at least two different elements $0, 1$
+
+$\mathbb{F_2}$ smallest Field
+
+- $\mathbb{C}$ : Complex
+- $\mathbb{R}$ : Real
+- $\mathbb{Q}$ : Rational
+- $\mathbb{F}_2$
+- $\mathbb{F}_p$ : for prime $p$, addition multiplication mod $p$
+
+**Definition**
+
+a vector space $V$ over scalar field $\mathbb{F}$ is a set of elements, called vector, with two binary operation, + & $\cdot$ .
+
+such that
+
+…
+
+Vector Space over $\mathbb{F}$
+
+$V = \{ (a_1, ..., a_n \; | \; a_i \in \mathbb{F} \}$ — $n$-tuple space or $n$-component space
+with $(a_1, a_2, ..., a_n) + 
+(b_1, b_2, ..., b_n) = 
+(a_1+b_1, a_2+b_2, ..., a_n+b_n)$ and $c(a_1, a_2, ..., a_n) = (ca_1, ca_2, ..., ca_n)$
+where $n = 2,3,4, ...$ and $\mathbb{F}$ is scalar Field denotes $\mathbb{F}$
+
+**Definition**
+
+a subspace $W$ of a vector space $V$ over $\mathbb{F}$ is a subset of $V$ and is itself a vector space over $\mathbb{F}$
+
+**Notation**
+
+$W < V$ for subspace
+
+$W \subset V$ for subset
+
+**Theorem**
+
+Let $W$ be a subset of $V$ over $\mathbb{F}$, then
+
+- $W$ is a subspace of $V$
+- $u+v \in W$ and $au \in W$ for any $u,v \in W, a\in \mathbb{F}$
+- $W$ is closed under linear combination over $\mathbb{F}$
+
+**Rework**
+
+Trivial subspace = $\{ 0 \}, V$ itself
+
+all other subspace are non-trivial.
+
+$G^{-1} = (E_{32} E_{31} E_{21})^{-1} = E_{21}^{-1} E_{31}^{-1} E_{32}^{-1}$ 
+
+In General, $\prod (E_{i_kj_k}^{-1})$ → $GA = U$
+
+**Theorem**
+
+Given on $n \times n$ non-singular matrix $A$, 
+there exist $n \times n$ matirx $L$ and $U$ where $L$ is a lower triangle matrix and $U$ is a upper triangle matrix
+
+$\begin{bmatrix}
+d_1    & a_{12} & a_{13} & \dots  & a_{1n} \\
+0      & d_2    & a_{23} & \dots  & a_{2n} \\
+0      & 0      & d_3    & \dots  & a_{3n} \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+0      & 0      & 0      & \dots  & d_n
+\end{bmatrix}$
+
+**Notation**
+
+$E_{21}$ : row 1에 mulitplie 후, row 2에 덧셈
+
+**Lemma**
+
+If $E_{ij}$ has $a (\neq0)$ in $(i,j)$ posiiton, then $E_{ij}^{-1}$ has $-a$ in $(i,j)$ position
+
+---
+
+$r$ = rank = colum rank = row rank
+
+= $\dim C(A)$ = $\dim C(A^T)$ = $\dim$ of range of $A$
+
+nullity = $\dim N(A)$ = $\dim$ ( solutions to $Ax = 0$ )
+
+= $\dim$ ( kernel of $A$ ) = $n-r$
+
+Theorem
+
+$A$ be an $n\times n$ matrix over $\mathbb{F}$. Then, rank + nulity = $n$ ( = # of columns of $A$ )
+
+pivot variable
+
+- detemined by free vraiable
+
+free variable
+
+- free variable은 linear independent
+- # of free variables = $\dim$ ( solution space ) = $\dim N(A)$
+- $N(A)$ = free variable을 계수로 가지는 basis의 선형 결합
+
+$Ax = 0$ ↔ $ux = 0$ ↔ $Rx=0$
+
+# of pivot variables + # of free variable = # of columns
+
+= rank + nulity
+
+Left nullspace of $A$ = nullspace of $A^T$
+
+$\dim$ = ( # column of $A^T$ ) = $m-r$
+
+when $r\leq m \leq n$
+
+Assume $r = m$ ( ↔ full row rank ), then $Ax=b$ has “at least” one solution for any $b$.
+
+↔ $C(A) = F^m$ → $\exist C$ such that $AC = I_m$
+
+then $i$th column of $C$ is a solution to $Ax_i = e_i$ for $i=1,2,...,m$ ↔ $A[x_1,x_2, ..., x_m]$ = $[e_1, e_2, ..., e_m]$
+
+when $r\leq n \leq m$
+
+Assume $r = n$ ( ↔ full column rank ), then $Ax=b$ has “at most” one solution for any $b$.
+
+↔ columns are linearly independent
+
+→ $\exist B$ such that $BA = I_n$
+
+Denote $I_m = [e_1, e_2, ..., e_m]$
+
+Note $Ax = b$ has a solution when $b \in C(A)$
+
+columns of $A \in F^m$ : m-tuple
+
+and # columns = $n \leq m$
+
+$A^T x_i = e_i$
+
+- $n \times m$
+- full row rank
+- $r$ = $n$ = column rank → $C(A^T) = F^n$
+
+Linear Transformation
+
+Let $V$ and $W$ be vector space over $\mathbb{F}$ and $f: V\rightarrow W$ be a function.
+
+Then
+
+1. $f$ is called a transformation.
+2. $f$ is called a linear transforation.
+
+if $f(x+y) = f(x)+f(y), \; \forall x,y \in V$ and $f(ax)=af(x) \; \forall x \in V, \forall a \in \mathbb{F}$
+
+In paritcular, a linear transformation from $V$  to $F$, 
+
+where $F$ is regarded as a 1-dim, is called “linear functional”
+
+Im $f$ = $\{ w \in W | \exist v\in V \text{ with } w=f(v) \}$ 
+
+Ker $f$ = $\{ v \in V | f(v) = 0 \in W \}$
+
+Note : A linear transformation $f: V\rightarrow W$ is also called a homomorphism from $V$  to $W$
+
+Theorem
+
+1. Im $f$ is a subspace of $W$
+2. ker $f$ is a subspace of $V$
+    
+    proof if $w_1, w_2 \in \text{ Im } f$ → $\exist v_1, v_2 \in V$ s.t. $w_1 = f(v_1)$, $w_2 = f(v_2)$
+    
+    Since $f$ is a linear Transformation, $w_1 + w_2 = f(v_1) + f(v_2) = f(v_1+v_2)$
+    
+    $w_1 + w_2 \in \text{ Im } f$
+    
+
+The dimension of Im $f$ is  called the rank of the linear transformation $f$ denoted by $r_f$
+
+The dimension of ker $f$ is called the nullity of the $n_f$
+
+ker $f$ = nullsapce of $f$
+
+Theorem
+
+Given a linear Trasnformation $f : V \rightarrow W$
+
+we have : $\dim V = \text{rank } f + \text{nullity } f$
+
+Relations betwwen Linear Transfromation and their associated matrixes
+
+- Observe $T: R^3 \rightarrow R^4$ by $T(x,y,z) = (x,x,y,y)$
+    
+    can be represened as Matrix $\begin{bmatrix}
+    1 & 0 & 0 \\
+    1 & 0 & 0 \\
+    0 & 1 & 0 \\
+    0 & 1 & 0
+    \end{bmatrix}$
+    
+
+Associated matrix of $T$ we have “$Ax = y$” or $x\rightarrow y=Ax$
+
+- $A, x, y$ is n-tuple
+
+We use bases as follows:
+
+Given a vector space $V$ over $F$. $B = \{ v_1, v_2, ..., v_n \}$ ($B$는 기저벡터 중 하나)
+
+Then any $v \in V$ is represented as a unique linear combination $v = \sum_{i=1}^n a_i v_i$
+
+Thus, we have a correspondence ( 1-1 relation ) between $V$ and $F^n$ given by $v \leftrightarrow (a_1, a_2, ..., a_n)$
+
+Any linear transformation $T$ that waps from $V$ to $W$ can be associated with a matrix $A_T$ s.t $A_Tx=y$ iff $T(x) = y$
+
+Theorem : Given the above associataion, rank $T$ = rank $A_T$
+
+If $\dim V = n$, $T$ is called non-singular
+
+if rank $T$ = rank $A_T$ = $n$ ( ↔ nullity $T$ = 0 )
+
+Theorem
+
+Let $V, W$ be vecor space over $\mathbb{F}$ of dim $n,m$ respectively.
+
+Tehn, once a Basis $B$ of $V$ and a Basis $B'$ of $W$
+
+we have 1-1 correspondence between $V \leftrightarrow F^n$ and $W \leftrightarrow F^m$
+
+Also, there is 1-1 correspondence between the set of all the linear transfortatoin from $V$ to $W$
+
+and the set of all the $m\times n$ matrixes over $F$
+
+---
+
+Linear Transform 예시
+
+- Stretch
+    - 
+- Rotation
+    - $\begin{pmatrix} X \\ Y \end{pmatrix}$ = $\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}
+    
+    \begin{pmatrix}
+      l\cos\phi \\
+      l\sin\phi
+    \end{pmatrix}$
+- Reflection
+
+Homomorphism (준동형)
+
+Isomorphism (동형) : 준동형 + 단사 + 전사
+
+Linear Transformatoin of V to W is called homomorphism.
+If it is a  1-1 & onto function then it is called isomorphism
+
+$f$ is $1-1$ ↔ $f(v_1)=f(v_2)$ implies $v_1=v_2$ ↔ if $v_1 ≠ v_2$ thetn $f(v_1)≠f(v_2)$
+
+$f$ is onto ↔ $\forall w \in W$, $\exist v \in V$ with $w = f(v)$
+
+example
+
+V = { polynomial of degree n or less dim = n+1}, basis = { 1, x, x^2, …, x^n }
+
+p(x) = \sum_{i=1}^n a_i x^i → T(p(x)) = \frac{d}{dx} p(x) = \sum_{i=0}^n i a_i x^{i-1}
+
+Here, W = V
+
+then, 1-1
+
+Thus,
+
+V : p(x) = \sum_{i=0}^n →
+
+A_v = \sum a_i A x_i = sum a_i y_i = w
+
+---
+
+Dual Space & Expansion Formula
+
+Linear Functional
+
+Let V be a vector space over F. 
+Then a Linear Transformation from V to F is called a Linear Functional
+
+Ex) $V = F_5^3 = \{ (x,y,z) | x,y,z \in F_5 \}$
+
+$F_5$ : integers mod 5
+
+Fix $\alpha = (a,b,c) \in V$
+
+$f_\alpha : V → F_5$ by $f_\alpha(x,y,z) = ax+by+cz \in F_5$
+
+$s f_\alpha (x,y,z) + t f_\alpha (u,v,w) = f_\alpha (s(x,y,z)+t(u,v,w))$
+
+Dual Space
+
+Let V be a vector space over F.
+
+The set of all the linear funcionals from V to F is called the dual space of V, dnoted by V^*.
+
+Given a Basis B = {\alpha_1,\alpha_2,…,\alpha_n} of V over F, we may define the dual basis B^* of $V^*$ as $B^* = \{f_1,f_2,..,f_n\}$ where $f_i(\alpha_j)= \delta_{ij} = \begin{Bmatrix} 1 \\ 0 \end{Bmatrix}$
+
+Theorem
+
+dim V = dim V^* for any V over F
+
+Ex) V = R^3, B=\{(1 0 0), (0 1 0), (0 0 1)} → B^* = \{f_1,f_2,f_3\}
+where f_1(\alpha_1) = 1, f_1(\alpha_2)=0, f_1(\alpha_3)=0
+
+f_2(\alpha_1)=0, f_2(\alpha_2)=1, f_2(\alpha_3)=0
+
+f_3(\alpha_1)=0, f_3(\alpha_2)=0, f_3(\alpha_3)=1
+
+→ f_1(x y z) =x, f_2(x y z)=y, f_3 (x y z)=z
+
+Theorem (Expansion Formula)
+
+Let B = \{\alpha_1, \alpha_2, …, \alpha_n\} be a basis of V over F and B^* = \[f_1, f_2, …, f_n} be the corresponding dual basis of V^* over F. 
+
+then
+
+1. $\forall_\alpha \in V$, we have $\alpha = \sum f_i (\alpha) \alpha_i$
+2. $\forall_f \in V^*$, we have $f = \sum f(\alpha_i) f_i$
+
+proof)
+
+1. $\alpha = \sum c_i \alpha_i$ for some $c_i \in F$
+
+apply $f_j$ to both side for j = 1,…,n f_j a = f_j (\sum c_i \alpha_i) = \sum (c_i f_j \alpha_i = c_j
+
+Ex) $V = R^3 B_1 = \{(1\;0\;0), (0\;1\;0), (0\;0\;1) \}$
+
+Let $B_2 = \{(1\;1\;0), (1\;0\;1), (0\;1\;1) \}.$
+$B_2^* = \{q_1, q_2, q_3\}$
+
+Ex) $V =\{ ax^2+Bx+c | a,b,c \in R \}$
+
+FInd a polynomial p(x) \in V such that p(1) = 3, p(4) = -7, p(11) = 16
+
+Vandermonde Matrix
+
+---
+
+Ch 3 Orthogonality
+
+1. 
+    - norm, distance, inner product
+    - schwartz inequality
+    - projection matrix
+    ~ basic properties and least squre solution 
+    $Ax = b$ when $b \notin C(A)$
+2. 
+    - Orthogonal (Orthonormal) matrix
+        - finding orthogonal basis → QR Decomposition
+3. 
+    - Orthogonal subspace
+    ~ $C(A), R(A), N(A), N(A^T)$
+4. 
+    - Dual space
+
+Def : norm
+
+a certain field has a notion of magniude
+
+ex)
+
+C $|x| = \sqrt{a^2+b^2}$
+R $|x| = \sqrt{x^2}$
+
+Norm on $V$ is a map from $V$ to $R \geq 0$
+
+1. $||v|| \geq 0$  for all $v \in V$
+2. $||v|| = 0$  ↔ $v=0$
+3. $||av|| = |a|\cdot||v||$ for all $v\in V,$  all $a \in F$
+4. $||v+w|| \leq ||v||+||w||$ for all $v,w \in V$ → (trianlge inequality)
+
+Remark
+
+1. Any positive power of norm is a norm
+i.e. $||v|| = (\sqrt{a^2+b^2})^k$ is a norm $k=1,2,3,...$
+2. $L_p$ - norm : $||v_p|| = (|a|^p+|b|^p)^{1/p}$, $p=1,2,3,...$
+3. $||v|| = \max {|a|, |b|}$ is a norm
+
+Def : Distance
+
+Given a norm $||v||$ on $V$ over $F$ with a notion of magnitude, we define a distance function $d(u,v) \in R$ for $u,v\in V$ given by $d(u,v) = ||u-v||$
+
+properties
+
+1. $d(u,v) = d(v,u)$
+2. $d(u,v) \geq 0$
+3. $d(u,v) = 0$ ↔ $u=v$
+4. $d(u,v) + d(v,w) \geq d(u,w)$
+5. $d(av,au) = |a| \cdot d(u,v)$
+
+Remark
+
+If we had started with a distance funciton. we can always have a norm $||v|| = d(u,0)$
+
+Def
+
+Let $V$ be a vector space over $F$ with a notion of magnitude. A (positive definite) scalar product on $V$ is a map from $V \times V$ to $F$, denoted by $<u,v>$, for any pairs $(u,v) \in V\times V$, s.t.
+
+1. $<u,v> = <v,u>$ → if $F = C$, $<u,v> = <v,u>^*$
+2. $<u,v+w>=<u,v>+<u,w>$
+3. $<au,v>=a<u,v>=<u,av>$ → if $F = C$, $<au,v>=<u,a^*v>$
+4. $\sqrt{<v,v>} = ||v||$ is a norm on $V$
+
+$||v+w|| \leq ||v|| +||w||$
+
+LHS 
+
+$=<v+w,v+w> \\ 
+= <v,v> +<w,w> + 2<v,w> = ||v||^2 + ||w||^2 + 2<v,w>$
+
+RHS
+
+$=(\sqrt{<v,v>} + \sqrt{<w,w>} )^2 \\
+= ||v||^2 + ||w||^2 + 2||v| \cdot ||w||$
+
+Theorem
+
+Let $\|v\|$ be a norm and $\langle v,w \rangle$ be a scalar product. Then, the triangle inequality holds, and for the Schwarz inequality, equality holds if and only if $v = c \cdot w$ for some $c \in \mathbb{R}$ or $w = 0$ (i.e., $v$ and $w$ are linearly dependent).
+
+$||v|| = \sqrt{a^2+b^2}$
+
+$||v|| = \max(|a|,|b|)$
+
+$||x|| = 1$
+
+$||w|| = 3$
+
+$w, v \in R^n → v=(v_1, … v_n), w=(w_1, … w_n)$
+
+$<v,w> = v^T \cdot w = \sum v_i w_i$
+
+$||v|| = \sqrt{<v,v>} = \sqrt{\sum v_i^2}$
+
+Def u,v are said to be orthogonal (=perpendicular)
+
+if $<u,v> = 0$
+
+Projection
+
+1. onto a line
+    
+    $0 = <v,e> \\
+    = <v, u-cr> \\
+    = v^T \cdot (u-cv) = v^T u - c \cdot \\ 
+    v^T v ⇒ c = \frac{v^Tu}{v^Tv}$
+    
+2. onto a plane
+    
+    $P = av + bw = \begin{bmatrix} v & w \end{bmatrix} \begin{bmatrix} a \\ b \end{bmatrix} = Ax$
+    
+    $\langle v, e \rangle = 0, \quad \langle w, e \rangle = 0$ Find $a$ & $b$
+    
+    $A^T e = 0 \implies A^T\left(x - A\begin{bmatrix} a \\ b \end{bmatrix}\right) = 0$
+    
+    $A^TA\begin{bmatrix} a \\ b \end{bmatrix} = A^Tx$ → $\begin{bmatrix} a \\ b \end{bmatrix} = (A^TA)^{-1}A^Tx$
+    
+3. Let w be a k-dim subspace of V = R^n
+Find projection of u \in V onto W
+    
+    Let {v_1, … v_n} basis of W
+    
+    $P = a_1v_1 + … + a_kv_k$, Find $a_1, ..., a_k \in R$
+    
+    $v_i^T e = 0$ for $i=1,..., k$
+    
+    ⇒ $A^T e = 0 ⇒ 0 = A^T(u-Ax) = A^Tu-A^TAx$
+    
+    Similarly $A$ has rank $k$ → $A^TA$ is invertible
+    
+    → $x = (A^A)^{-1}A^T x$
+    
+    $p = Ax = A(A^TA)^{-1} A^T u$
+    
+    $Ax = b - (*)$
+    
+    (*) has solution ↔ $b \in C(A)$
+    
+
+Q) what if b \notin C(A) → Find best estimates of b in C(A)
+
+b = 2,3,3
+
+$A = \begin{bmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{bmatrix}$
+
+$\hat{b}$ = ?
+
+1nd Approach
+
+MSE
+
+2nd Approach
+
+Let \hat{b} = \proj of b onto C(A)
+
+P = A(A^T)^{-1} A^T b
+
+(A^T A)^{-1} = (7/3 -1 \\ -1 1/2)
+
+$\hat{b} = A(A^T A)^{-1} A^T b$
+
+Thus, Ax=b ⇒ A\hat{x} = \hat{b} has a solution
+
+The sol. $\hat{x}$ with $b$ replaced by $\hat{b}$ = proj. of b onto C(A) is called the Least Squlre Solution or Least Square estimates of the sol.
+
+---
+
+Orthogonality
+
+p = Pu
+
+P = A(A^TA)^{-1}A^T is a projection matrix that project any vecetor u onto the col. space of P (or A)
+
+- C(A) = C(P)
+
+Theorem
+
+Any projectino matrix P has following property. → 필요충분조건
+
+- P^2 = P ⇒ P^k = P
+- P^T = P
+
+pf) 
+
+- P = A(A^TA)^{-1}A^T for \forall A of size n \times m (n \geq m)
+    
+    → P^2 = A(A^TA)^{-1}A^T \cdot A(A^TA)^{-1}A^T = A(A^TA)^{-1}A^T = P
+    
+- P^T = (A(A^TA)^{-1}A^T)^T = (A^T)^T((A^TA)^{-1})^T \cdot A^T
+    
+    → A((A^TA)^T)^{-1} A^T = A(A^TA)^{-1} A^T = P
+    
+
+Let P be n \times m, with two property.
+
+Claim : P u for any u (n \times 1) is a projection ↔ e \bot C(P)
+
+<e,  P \cdot c> = e^T \cdot Pc = (u-Pu)^T \cdot Pc = ((I-P)u)^T \cdot Pc = u^T \cdot (I-P)^T \cdot Pc = u^T (I - P) Pc
+
+ex) 
+
+- If A is a square, invertible matrix → (A^T A)^{-1} = A^{-1} \codt (A^T)^{-1} → P = A(A^T A)^{-1} A^T = I
+- P = \frac{1}{6} [ 5 2 -1 ; 2 2 2 ; -1 2 5] → P^T = P
+Pu = projection of u onto C(P)
+
+Orthonormal Matrix
+
+Def. Let q_1, q_2, …, q_n \in R^n, they are called orthonormal if <q_i, q_j> = { 0 i ≠ j ; 1 i = j
+
+- 0 i ≠ j → orthogonal
+- 1 i = j → normal
+
+Def. Q = [q_1, q_2, …, q_m] is called orthogonal matrix if q_1, … q_m in R^n are orthonormal.
+
+properties
+
+- Q^T Q ← (i,j)-component의 값 = <q_i, q_j>
+    
+    → Q^T Q = [q_1^T ; q_2^T ; … ] [q_1 q_2, … ]
+    
+- When n=m → Q squre matrix Q^T = Q^{-1}
+
+ex) Cosider <u,v> = 0 → are they linearly independent ??? yes!
+
+they are linearly independet → <u,v> = 0 ??? No! (역은 성립 X)
+
+ex) Rotation Matrix
+
+ex) Permutation Matrix
+
+P (1 ; 2 ; 3) = (0 1 0 ; 0 0 1 ; 1 0 0) (1 ; 2 ; 3) = (2 ; 3 ; 1)
+
+Theorem Q = n \times m orthogonal matrix ⇒ Q: R^n → R^m
+x → Qx where ||x|| = ||Qx||
+
+pf) ||Qx||^2 = <Qx, Qx> = (Qx)^T \cdot Qx = x^T Q^T Q x = x^T x = ||x||^2
+
+Orthonormal Basis
+
+q_1 … q_n → basis of R^n
+
+v \in R^n → v = a_1 q_1 + … a_n q_n, a_i \in R
+
+→ <q_i, v> = <q_i, \sum a_j q_j> = \sum a_j <q_i, q_j> = a_i
+
+Q. Given a basis v_1, v_2, …, v_n of R^n how to find an orthonormal basis q_1, …, q_n ??? (by Gram-Schmidt process)
+
+- q_1 = \frac{v_1}{||v_1||}
+- x_2 = v_2 - \frac{q_1^T \cdot v_2}{q_1^T \cdot q_1} \cdot q_1 → q_2 = \frac{x_2}{||x_2||}
+- …
+- x_j = v_j - \sum(\frac{q_i^T \cdot v_j}{q_i^T \cdot q_i) \cdot q_i) → q_j = \frac{x_j}{||x_j||}
+
+ex) (1 ; 0 ; 1), (1 ; 0 ; 0), (2 ; 1 ; 0) basis of R^3
+
+- ||v_1|| = \sqrt{2} → q_1 = (\frac{1}{\sqrt{2}} ; 0 ; \frac{1}{\sqrt{2}})
+- x_2 = (1 ; 0 ; 0) - (\frac{1}{2} ; 0 ; \frac{1}{2}) = (\frac{1}{2} ; 0 ; - \frac{1}{2}) → q_2 = (\frac{1}{\sqrt{2}} ; 0 ; -\frac{1}{\sqrt{2}})
+- x_3 = (2 ; 1 ; 0) - (\frac{1}{2} ; 0 ; \frac{1}{2}) \sqrt{2} - (\frac{1}{2} ; 0 ; -\frac{1}{2}) \sqrt{2}
+= (2 ; 1 ; 0) - (1 ; 0 ; 1) - (1 ; 0 ; -1) = (0 ; 1 ; 0) → x_3 = q_3
+- orthonormal basis of R^3 : (\frac{1}{\sqrt{2}} ; 0 ; \frac{1}{\sqrt{2}}), (\frac{1}{\sqrt{2}} ; 0 ; -\frac{1}{\sqrt{2}}), (0 ; 1 ; 0)
+
+QR Decomposition
+
+ex) A = ( 1 1 2 ; 0 0 1 ; 1 0 0 ) → Q ( \frac{1}{\sqrt{2}} \frac{1}{\sqrt{2}} 0 ; 0 0 1 ; \frac{1}{\sqrt{2}} -\frac{1}{\sqrt{2}} 0)
+
+Note) ||v_1|| = \sqrt{v_1^T v_1} = q^T v_1
+
+v_2 → x_2 → q_2 
+
+v_2 = (q_1^T v_2) q_1 + x_2 = (q_1^T v_2) q_1 + (q_2^T v_2) q_2
+
+in general, v_j = \sum (q_i^T v_j) q_i
+
+ex) 3x3 matrix (v_1 v_2 v_3) = (q_1 q_2 q_3) ( q_1^T v_1 q_1^T v_2 q_1^T v-3 ; 0 q_2^T v_2 q_2^T v_3 ; 0 0  q_3^T v_3)
+
+→ A = Q R (Orthogonal Matrix $\times$ Upper Triangular Matrix)
+
+Theorem.
+
+Let A hav indepdent columns of size n x m. then, there exist two matrices Q and R of size n x m and m x m, respecively.
+
+s.t A = Q R
+
+where Q is on orthogonal matrix. → (Columns are orthogonal. Result of G-R process)
+R is upper triagle matrix
+
+ex)
+
+- (1 1 2; 0 0 1; 1 0 0)
+- (1 1 ; 0 0 ; 1 0)
+
+Orthogonal Subspace
+
+u & v are orthogonal(perpendicular) ↔ <u,v> = u^T v = 0
+
+Def. Let U and W be two subspace of V we say U & W are orthogonal if u^T w = 0 for any u \in V, w \in W
+
+Recall) 
+
+C(A), N(A^T) \sub R^3
+
+C(A^T) = R(A), N(A) \sub R^4
+
+A: x → Ax (R^4 → R^3)
+
+1 = dim(Col(A)) = rank A
+
+3 = dim(Nullspace(A)) = 4 - 1
+
+ex)
+
+What is Null Space & Row Space of A
+
+(1 2 3 4 ; 1 2 3 4 ; 1 2 3 4 ; 1 2 3 4) (a ; b ; c ; d) = (0 ; 0 ; 0) ↔ a+2b+3c+4d ↔ x = ( -2b-3c=4d ; b ; c ; d )
+
+N(A) = {b(-2 ; 1 ; 0 ; 0) + c(-3 ; 0 ; 1 ; 0) +d(4 ; 0 ; 0 ; 1) | b,c,d \in R}
+
+R(A) = 
+
+N(A) & R(A) are two subspace of R^4 orthogonal
+
+pf) x^T y = a(-2b-3c-4d b c d) (1 ; 2 ; 3 ; 4) = 0
+
+Theorem I
+
+Given an m x n matrix A,
+
+- N(A), R(A) are orthogonal (\in R^n)
+- N(A^T), C(A) are orthogonal (\in R^m)
+
+Theorem II
+
+Given a subpace U of V = R^n. the set of all vectors in V which are orthogonal to Every vector in U forms a subspace of V called, orthogonal complement of U in V denoted by U^\perp (read “U perp”)
+
+→ U와 관련된 V의 부분공간
+
+Theorem III
+
+Given A, 
+
+- R(A) & N(A) are orthogonal complement of each other
+- C(A) & N(A^T) are orthogonal complement of each other
+
+Theorem IV
+
+Let U \subspace = R^n
+
+⇒ V = U \oplus U^\prep : decomposition of V
+
+that is, for any v \in V, there exists “unique” u \in U & w \in U^\perp s.t v = u+w
+
+\oplus : direct sum
+
+ex)
+
+A = (1 2 3 4 ; 1 2 3 4 ; 1 2 3 4)
+
+R^4 = R(A) \oplus N(A)
+
+x = a(1 ; 2 ; 3; 4), y = b(-2 ; 1; 0; 0) + c(-3; 0; 1; 0) + d(-4; 0 ; 0 ; 1)
+
+↔ for any v \in R^4 is uniquely represented as a sum of x \in R(A) & y \in N(A)
+
+(1; 0; 1; 0) = x+y = a(1; 2; 3; 4) + (b c d) → a,b,c,d are uniquely determined
+
+a=2/15, b=-4/15, c=4/15, d=-8/15 → R(A), N(A) 계산 가능
+
+Remark) IN general, the intersection of U & U^{\perp} 
+
+---
+
+Ax = b
+
+(1) b \in c(A) → Unique Solution
+
+(2) b \notin c(A) → Try Leaset Square Estimation \hat{x}.
+A\hat{x} = \hat{b}
+\hat{b} = projection oof b onto c(A) = A (A^T A)^{-1} A^T b
+
+\hat{x} = (A^T A)^{-1} A^T b
+A \hat{x} = A (A^T A)^{-1} A^T b = \hat{b}
+
+A = Q R decomposition
+
+- A : n x m 행렬
+- Q : Orthogonal 행렬
+- R : Upper Triangle 행렬
+
+Back-Subsitituation : Upper-Triangle 형태의 연립방정식에서 가장 마지막 변수부터 값을 구한 뒤, 이를 위쪽 식에 차례대로 대입하여 나머지 모든 미지수를 풀어내는 과정
+
+Summary
+
+b \in c(A)
+
+Ax = b → Gram-Schmidt → QR 분해 QRx = b → Rx = Q^{-1} b
+
+→ Gaussian elimination → LU 분해 LUx = b → Ux = L^{-1} b
+
+Orthogonal Subspace
+
+- R(A) \perp N(A)
+- C(A) \perp N(A^T)
+
+Orthogonal Complement : “U perp” denoted by U^{\perp}
+
+- (U^\perp)^\perp = U
+- Let U be a subspace of V = R^n
+    - V = U \oplus U^\perp
+    - R(A) = N(A)^\perp
+    - C(A) = N(A^T)^\perp
+- Over R or C U \cap U^\perp = {0}
+
+A \sub R → Linear Transformation L_A from R^n to R^m
+
+image.png
+
+N(A) → 0
+
+x_n \in N(A)일 때, Ax_n = 0
+
+N(A)의 Orthogoanl complement(Perpendicular) = R(A)
+
+R(A) → C(A) (행공간 → 열공간)
+
+T_A : Linear Transformation induced by A
+
+\forall_x \in R^n, T_A(x) = Ax \in R^m
+
+Sere if x = x_n + x_r ⇒ b = Ax = A(x_n + x_r) = Ax_r + Ax_n = Ax_r
+
+- When we restrict the map T_A into R(A)
+T_A|_R(A) becomes 1-1 & onto
+R(A) ↔ T_A|_{R(A)} ↔ C(A) : Thus, it has “inverse map”
+- If A has an inverse A^{-1}, then A^{-1} induces this inverse map.
+Inverse map이 존재하면, A^{-1}이 invserse map임.
+- A of size mxn, m≠n or Singular of nxn
+→ such inverse map corresponds to “an inverse of A” called pseudo-inverse of A denoted by A^+
+    
+    i.e Ax=b for x \in R(A) ↔ A^+ b = A^+ Ax = x for b \in C(A)
+    A^+ is aloso determined even if rank A < n
+    
+
+---
+
+Eigen Value / Vector
+
+Positive Definite
+
+Similar Transformation
+
+Eigen Value
+
+A is  given n xn squre → Eigen Value
+
+A is Linear Transformation 
+L_A : R^n → R^n
+
+Def) Given  a Linear Transformation T from V to V over sclar field F, the vector v \in V is called an eigen vvector of T, if there exists some scalar \lambda \in F
+
+s.t. T(v) = \lambda v
+
+\lambda is associated eigen value with v
+
+Av = \lambda v → scalar를 곱했는데, 똑같은 선형 변환을 수행
+
+Ex)
+
+image.png
+
+Reflection over the line l
+T : Linear Transformation? What is A for T
+
+v = (a ; b) = a(1 ; 0) + b(0 ; 1)
+Av = T(v) = aT(1 ; 0) + bT(0 ; 1) basis of R^2
+
+T(1 ; 0) → (직선의 방정식) → -1/5 (-3 ; 4)
+
+Similarly T(y) = 1/5 (4 ; 3) when y = (0 ; 1)
+
+A = 1/5 (-3 4 ; 4 3)
+
+Eigen Vector of A ?
+
+Av = 1/5 (-3 4 ; 4 3) (1 ; 2) = (1 ; 2) → \lambda_1 = 1, v_1 = (1 ; 2), \lambda_2 = -1, v_2 = (2 ; -1)
+
+Note) 0 is always an eigen vector of Every Matrix A with eigen value 0. → trivial
+
+Q) Why Eigen Vector?
+→ Standard Basis v = (a ; b) = a (1 ; 0) + b(0 ; 1)
+T(v) = Av = a A(1 ; 0) + b A(0 ; 1)
+
+v \perp w → can be basis of R^2
+u_1 = \farc{v}{||v||}, u_2 = \frac{w}{||w||} (orthonormal basis)
+
+if x = au_1 + bu_2 ⇒ T(x) = Ax = a \lambda_1 u_1 + b \lambda_2 u_2
+
+In general, Ax = \lambda x
+ Ax - \lambda x = 0 → (A-\lambda I) x = 0
+→ x belongs to the Nullspace of (A-\lambda I)
+→ A-\lambad I is singular → det(A-\labmda I) = 0 (Charateristic Equation)
+→ sol. \lambda : Charateristic Value (=Eigenvalue)
+
+And then find a vector in the nullspace of A-\lambad I → Eigen Vectors
+
+Fact) # of linearly independet eigenvectors of A is the same as the nullity (= dim(A-\lambda I)) of  matrix A-\lambda I
+
+ex) (3 0 ; 0 1) → det(3-\lambda 0 ; 0 1-\lambda) = (3-λ)(1-λ) = 0 → λ_1 = 3, λ_2 = 1
+
+λ_1 = 3, (0 0 ; 0 -2)v = 0 → v_1 = (1 ; 0)
+λ_2 = 1, (2 0 ; 0 0)v = 0 → v_2 = (0 ; 1) 
+→ linearly independent
+
+A = (3 1 ; 0 3) → λ = 3 → A-3I (0 1 ; 0 0) → nullity = 1 → v = (1 ; 0) 1개
+
+Trace
+
+Def) Given a square matrix A = (a_{i,j}), tarace A = \sum a_{i,i}
+
+- Charateristic Eq. λ^2 - tr(A)λ + det(A) = 0 → λ_1 + λ_2 = tr(A), λ_1 λ_2 = det(A)
+- nxn matrix case det(a_{1,1}-λ … ; … ; … a_{n,n}-λ) = 0
+→ n-th power of A : \prod (a_{i,i}-λ) = (-1)^n \prod(λ-a_{i,i}) = (-1)^n [λ^n - [\sum a_{i,i}]λ^{n-1} + … + (-1)^n det(A)] = 0
+
+Q) Is it true that the eigenvalue of 
+A + B is the sum of eigenvalue of A & B 
+A B is  the product of eigenvalue of A & B
+→ No / in general If the shove the same eigenvector
+
+Av_1 = λ_1 v_1, Bv_2 = λ_2 v_2
+!→ (A+B) v = (λ_A + λ_B)
+!→ AB v = A λ_B v = λ_A λ_B v, if the share v
+
+Symmetric : A^T = A
+
+anti-Symmetric(skew-Symmetric) : A^T = -A
+
+Theorem) Any nxn matrix A can ve uniquely represented as a sum S + K
+S : Symmetric, K : skew-Symmetric
+
+pf) Put S = 1/2(A+A^T), K = 1/2(A-A^T) → S^T = 1/2(A^T+A) = S, K^T = 1/2(A^T-A)=-K → S+K = A
+
+유일성 증명)
+
+A^T = (S+K)^T = S^T + K^T = S-K
+→ A+A^T = 2S, S = 1/2 (A+A^T)
+→ A-A^T =2K, K = 1/2 (A-A^T)
+
+---
+
+Theorem
+
+When A(nxn) has n linearly independent eigen vectors
+then, A =S \Lambda S^{-1} (Diagonalization of A)
+where S = [v_1, …, v_n], \Lambda
+
+Assume A has n linearly indep. eigenvectors
+
+- A & A* share the same eigenvalue
+- {\lambda_1, …, \lambda_n} - eigen values of A ↔ {\lambda_1^*, …, \lambda_n^*} - eigen values of A*
+
+Linear Difference Eq
+Consider the sequence of reals s_0, s_1, … satisfying the linear reacursion (of degree)
+
+s_{t+2} + a s_{t+1} + bs_t = 0
+
+s_2 = -as_1-bs_0
+s_3 = -as_2-bs-1
+
+s_0, s_1 : initial condition
+
+Find s_n
+
+put s_n = \lambda^n
+
+→ \lambda^{n+2} + a\lambda^{n+1} + \lambda^n = 0
+
+→ \lambda^n (\lambda^2+a\lambda+b) = 0
+
+→ 3 case
+
+1. 2 distinct reals
+2. double
+3. complex conjugate
+
+(\lambda-\lambda_1)(\lambda-\lambda_2) = 0
+
+s_n = c_1 \lambda_1^* +c_2\lambda_2^*
+
+ex) s_{t+2} -3s_{t+1} +2s_t = 0
+
+\lambda = 1,2
+
+(s_1 ; s_0) = (2 1 ; 1 1) (c_1 ; c_2)
+
+s_n = (s1-s_0)2^n + 2s_0 - s_1
+
+case 1
+(s_1 ; s_0) = (1 ; 1)
+(c_1 ; c_2) = (1 -1 ; -1 2)(1 ; 1) = (0 ; 1)
+
+case 2
+(s_1 ; s_0) = (1 ; 0) → (c_1 ; c_2) = (1 ; -1) → s_n = 2^n -1
+
+consider
+(s_2 ; s_1) = (3 -2 ; 1 0)(s_1 s_0)
+(s_{k+2} ; s_{k+1}) = (3 -2 ; 1 0)(-2s_{k+1} ; s_k)
+
+u_{k+1} = Au_k, u_0 = (s_1 ; s_0)
+
+How to solve?
+u_1 =Au_0
+u_2 = Au_1 = A^2 u_0
+u_n = A^n u_0
+
+A = s \Lambda s^{-1} ↔ A^n = s \Lambda^n s^{-1}
+A = (3 -2 ; 1 0)
+A = (2 1 ; 1 1) (2 0 ; 0 1) (1 -1 ; -1 2)
+u_n = (2 1 ; 1 1)(2^n 0 ; 0 1^n) 1 -1 ; -1 2)u_0
+→ (s_{n+1} ; s_n) = (2^{n+1} -2^{n+1}+2 ; 2^n - 1 -2^n + 2)(s_1 ; s_0)
+→ s_n = 2^n(s_1-s_0)+(2s_0-s_1)
+
+In general, linear recursion of degree n s_{k+n}+a_1s_{k+n-1}+a_2s_{k+n-2} + … + a_ns_k = 0 for k=0,1,2,…
+a_1, …, a_n some fixed const.
+
+(s_{k+n} ; s_{k+n-1} ; … ; s_{k+1}) = (a_1 a_2 … a_n ; 1 0 … 0 ; 0 1 … 0 ; 0 0 … 0}(s_{k+n-1} ; s_{k+n-2} ; s_k)
+
+↔ u_{k+1} = Au_k
+
+↔ u_{k+1} = Au_k
+
+↔ u_k = s \Labmda^k s^{-1} u_0, u_0 = (s_{k-1} ; … ; s_1 ; s_0)
+
+Markov Matrix (squre)
+
+Def
+An nxn matirx A is called markov
+
+- column-sum is 1
+- 0 \beq a_{i,j} \beq 1 \forall_{i,j}
+
+ex) (binary) communicataion channel model 
+eigher ever is added
+or no-ever is added
+
+State transition Diagram
+
+error ← no error (1/10)
+no error ← no error (9/10)
+error ← error (8/10)
+no error ← error (2/10)
+
+p_\alpha (t) = probabitty of state \alpha at time t
+p_\beta (t) = probabitty of state \beta at time t
+
+p_\alpha (t) = 8/10 p_\alpha (t-1) + 1/10 p_\beta (t-1)
+
+p_\beta (t) = 2/10 p_\alpha (t-1) + 9/10 p_\beta (t-1)
+
+put (p_\alpha (t) ; p_\beta (t)) = u(t) : state vector
+u(t) = Au(t-1) → A : Markov Mat
+
+A = (0.8 0.1 ; 0.2 0.9) → A-I = (-0.2 0.1 ; 0.2 -0.1)
+
+Theorem
+\lambda = 1 is an eigenvalue of ANY Markov matrix
+
+\lambda_1 = 1, \lambda_2 = 0.7
+e_1 = (1 ; 2), e_2 = (-1 ; 1)
+A = s(1 0 ; 0 0.7)s^{-1}
+s = (1 -1 ; 2 1)
+s^{-1} = 1//3 (1 1 ; -2 1)
+
+u(t) = Au(t-1) = A^2u(t-2) = A^3u(t-3) = A^tu(0) = s (1^t 0 ; 0 0.7^t) s^{-1} u(0) = 1/3 (1 ; 1-3p_\alpha(0))
+
+u(t) = s(1^t 0 ; 0 0.7^t) 1/3 (1 ; 1-3p_\alpha(0)
+= s(a_0 ; b_0 0.7^t) = (e_1 e_2)(a_0 ; b_0 0.7^t) = a_0 e_1 + b_0 0.7^t e_2
+
+a_0e_1 : steady state sol
+b_0 0.7^t e_2 : transient sol
+\lim_{t→\inf} u(t) = a_0 e_1
+\lim_{t→\inf} (p_\alpha (t) ; p_\beta (t) = (p_\alpha (0)+p_\beta (0))/3 (1 ; 2) = 1/3 (1 ; 2)
+
+(p_alpha (t) ; p_\beta (t)) = (1/3 ; 2/3) + 0.7^t(1/3-p_\alpha (0))(
+
+In general,
+u_{k+1} = Au_k if A si real & symmetric
+u_k = A^ku_0
+
+A = S \Lambda S^{-1}
+S = [e_1 … e_n] : orthogonal mat
+s^{-1} = s^T
+
+A = S \Lambda S^T
+= [e_1 … e_n][\labda_1 … 0 ; 0 \labda_2 … 0 ; 0 … \labda_n][e_1^T ; … ; e_n^T]
+= [\labda_1 e_1 \labda_2 e_2 \labda_n e_n][e_1^T ; … ; e_n^T]
+= \lambda_1 e_1 e_1^T + … + \lambda_n e_n e_n^T
+
+e_1 e_1^T : nxn mat. rank=1
+
+Def
+e^A = I + A + A^2/2! + …
+e^{At} = I + At + {A^2 t^2} / 2 + …
+
+ex) A = (-2 1 ; 1 -2)
+e^A = I + s \Lambda s^{-1} + 1/2 s \Lambda^2 s^{-1} + …
+= s(I+\Lambda+1/2 \Lambda^2 + …) s^-1
+=s e^\Lambda s^{-1}
+
+ex) A(-2 1 ; 1 -2), s = s^{-1} = 1/\sqrt{2} (1 1 ; 1 -1) \Lambda = (-1 0 ; 0 -3)
+e^\Lambda = (1 0 ; 0 1) + (-1 0 ; 0 -3) + 1/2 (1 0 ; 0 9) + …
+= (1 + (-1) +1/2 + (-1/6) + … 0 ; 0 1 + (-3) + 9/2 + (-27/6) …)
+
+Theorem
+IF AB = BA, e^T e^B = e^{A+B}
+
+General Version Even if AB ≠ BA
+Def
+C = BA-AB and if CA = AC & CB = BC then e^{A+B} = e^A e^B e^{C/2}
+
+- At and A\tau always commute → e^{At} e^{A\tau} =
+- e^{At} e^{Bt} = e^{(A+B)t}
+- e^At e^-At = I
+- d/dt e^At = Ae^t
+    
+    diff eq. d/dt u(t) = A(t) A:nxn, u:nx1
+    → sol : e^At
+    
+
+ex) A = (-2 1 ; 1 -2) = s \Lambda s^{-1}, \Lambda = (-1 0 ; 0 -3)
+(v’(t) = -2v(t) + w(t) ; w’(t) = v(t) - 2w(t)) ↔ d/dt u(t) = Au(t)
+u(t) = e^At is a sol.
+
+General sol.
+u(t) = c_1 e^{\labda_1 t} x_1 + c_2 e^{\lamba_2 t} x_2
+
+particular sol.
+t= 0: u(0) = c_1x_1 + c_2x_2 =u_0 ↔ [x_1 x_2][c_1 ; c_2] = u(0)
+Sc = u(0)
+c = S^{-1} u(0) = [c_1 ; c_2]
+e^At = se^At s^{-1}
+
+Note
+if A = S\Lambda S^{-1} → Se^\LambdaS^{-1} = e^A = e^S\Lambda S^-1
+
+A = (cos \theta -sin ; sin cos)
+det(A_\Lambda I) = det (cos - \Lambda -sin ; sin cos-\Lambda)
+= \Lambda^2 -2cos\Lambda +1 = \Lambda_1,2 = e^\pmitehta
+
+\Lambda_1 = e^i\theta = cos i sin
+\Lambda_2 = e^itheta = costheta - i sin
+
+x_1 = 1/\sqrt{2} (1 ; -i)
+x_2 = 1/\sqrt{2} (i ; 1)
+
+Note
+\bar{x_1}^T x_2 = 1/2(1 i)(-i ; 1) = 0: orthogonal
+||x_1|| = ||x_2|| = 1 : normal
+S = 1/\sqrt{2} (1 -i ; -i 1) : complex orthogonal mat
+
+S^H S = 1/2 (1 i ; i 1)(1 -i ; -i 1) = 1/2(2 0 ; 0 2) = I
+S^{-1} = S^H = \bar(S)^T : Hermition ↔ Conjugate-transpose
+
+A = S\LambdaS^H
+(cos -sin ; sin cos) = S(e^it 0 ; 0 e^-it)S^H 
+Fix \hteta = pi/2 →  A = (0 -1 ; 1 0)
+\Lambda = (i 0 ; 0 -i)
+
+d/dt u(t) = Au(t) has a solution u(t) = Se^At S^H u(0) = 1/2 (i -i ; -i 1)(e^it 0 ; 0 e^-it)(1 i ; i 1)u(0)
+= 1/2 (e^it + e^-it i(e^it - e^-it) ; -ie^it+e^-it e^it+e^-it)u(0) = (cost -sint ; sint cost) u(0)
+i.e when A is a rotation by pi/2, d/dt u(t) = Au(t) has a solution.
+
+Complex matrix
+
+A = (a_{ij}) → \bar{A}^T = (\bar{a}_{ij}) = A^H (Hermition mat)
+→ \bar : compex cojugate
+
+- inner proudct : x^Ty → … → x^Hy
+- norm : ||x||^2 = x^Tx → ||x||^2 = x^Hx
+- symmetric A=A^T → A=A^H
+
+Theorem
+
+Suppose A=A^H
+
+- x^TAx is real for any x \in C^n
+- Every eigenvalue is real
+- if \lambda_1 ≠ \lambda_2 are two distinet eigenvalues and Ax_1 = \lambda_1 x_1, Ax_2 = \lambda_2 x_2 then x_1 & x_2 are orthogonal. ↔ x_1^H x_2 = 0.
+    
+    pf) 
+    
+    1. (x^HAx)^H = x^HA^H(x^H)^H = x^HAx
+    2. Let \lambda be an eigenvalue
+    → Ax=\partial x
+    → x^HAx = \lambdax^Hx = \lambda||x||^2
+    \lambda=\frac[x^HAx}{||x||^2} = real
+    3. \lambda_1 ≠ \lambda_2
+    Ax_1 = \lambda_1x_1, Ax_2 = \lambda_2x_2 → \lambda_1^HA^H = \lambda_1x_1^H
+    → x_1^HAx_2 = \lambda_2x_1^Hx_2
+    → x_1^H\lambda_2x_2 = \lambda_2x_1^Hx_2
+    → \lambda_2x_1^Hx_2 = \lambda_1x_1^Hx_2
+    → (\lambda_1-\lambda_2)x_1^Hx_2 = 0 → x_1^Hx_2 = 0
+
+Recall
+
+if A is real & symmetric (A=A^T) → S is orthogonal (↔ column are orthonormal, column is eigenvectors)
+A=S\LambdaS^{-1} = S\LambdaS^T
+
+Def
+
+U is a unitary matrix (nxn) over C if columns ar orthonormal
+↔ uu^H = u^Hu = I ↔ u^{-1} = u^H
+U = (u1 u2 … un) → orthonormal ↔ u^Hu=I ↔ u_i^Hu_j = 0 or 1
+
+Theorem
+
+Let U be an nxn unitary matrix
+
+- ||ux||=||x|| for any x \in C^n
+- |\lambda| = 1for any eigenvalue \lambda of u
+- \lambda_1 ≠ \lambda_2 → x_1^Hx_2 = 0
+    
+    pf)
+    
+    1. ||ux||^2 = (ux)^Hux = x^Hu^Hux = x^Hx = ||x||^2
+    2. if ux=\lambdax → ||ux||=||\lambda x||
+    ||ux|| = ||x||, ||\lambda x|| = |\lambda| ||x|| → |\lambda| = 1
+    3. x_1^Hu^H = \bar{\lambda_1}x_1^H
+    → x_1^Hu^Hux_2 = \bar{\lambda}_1x_1^H\lambda_2x_2
+    (좌변) = x_1^Hx_2, (우변) = \bar{\lambda_1}\lambda_2x_1^Hx_2
+    (\bar{\lambda_1}\lambda_2 - 1)x_1^Hx_2 = 0 → x_1^Hx_2 = 0
+    if \bar{\lambda}_1\lambda_2 = 1 → \lambda_1 = \lambda_2
+
+The Most important (famous) unitary matrix = Fourier matrix = F_n
+
+F_n = 1/\sqrt{n} [ 1 1 1 … 1 ; 1 w^1 w^2 …. w^{n-1} ; 1 w^2 w^4 … w^{2(n-1)} ; … ; 1 w^{n-1} w^{2(n-1)} … w^{(n-1)(n-1)} ]
+
+where w = e^{i2\pi/n}
+
+Partition & Eigen valence Relation
+
+Def: Given a set S, the coolection of its subsets A_1, A_2, …, (finite or not) is called a partition of S.
+if \Union A_i = S & A_i \cap A_j = \emptyset if i ≠ j
+A_i is called a part of this partition
+
+ex)
+
+S = Z integer
+A_1 = odd, A_0 = even → A_1 \union A_0 = Z, A_1 \cap A_0 = \emptyset
+
+ex)
+
+S = nxn matrices of 1’s & 0’s
+Let A_i = nxn matrices with det equal to i
+Then \Union A_i = S, A_i \cap A_j = \emptyset
+
+Def
+
+Binary Relation on a set S is a subset of SxS
+
+ex)
+
+S = {a,b,c,d,e,f}. one example of Binary Relation on S
+S_{BL} = {(a,b), (b,a), (a,e), (e,a), (a,a)}
+We say “ a is realated to b”. if (a,b) \in S_{BL} denoted by a~b
+
+Def: A binary relation on S is called an equivalence relation if
+
+- Reflexive : a~a for all a \in S
+- Symmetrci : if a~b then b~a
+- Transitive : if a~b and b~c then a~c
+
+The subset A of S for which a~b if a,b \in A but a!~b if a\inA, b\notinA is called “an equivalence class”
+
+If A_1,A_2, … are equivalence calss then any set consisting of one representative of each and every equivalence class is called “the set of representations”.
+
+ex) S = 2x2 matrices of 1’s and 0’s
+Define, A~B if det(A) = det(B).
+A_0 = {( 0 0 ; 0 0), (0 0  ; 0 1), (1 1 ; 0 0), … → det = 0
+A_1 = {( 1 0 ; 0 1), (1 1 ; 0 1), … → det = 1
+A_{-1} = { (0 1 ; 1 0), (1 1 ;1 0), … → det = -1
+
+choose representative with least number of 1’s
+→ {(0 0 ; 0 0), (1 0 ; 0 1), (0 1 ; 1 0)} = A set of repre
+
+ex)
+
+S = Z
+→ define a binary relation a~b for a,b \in Z, if a,b have the same remainder when divided by 2
+
+i.e. {1 ~ 3 ~ 5 ~ -3 ~ 11 ~ … → A_1
+0 ~ 2 ~6 ~ 10 ~ -4 ~ … → A_0
+
+Note Equivalence relation is a generalized concept of “Equality” (=)
+
+Theorem
+
+Given a set S
+
+- Any partition of S induces an equivalence relation in which a~b iff a,b belong to  the same part and a!~b otherwise
+- Any equivalence relation on S induces a partition in which a part is an equivalence class
+
+Positive Definite
+
+An nxn real & symmetric A is positive definite if x^TAx > 0 for any a \in R (except x = 0)
+
+[x_1 x_2 … x_n] [a_ij] [x_1 ; … ; x_n = \sum \sum a_ij x_ix_j
+
+Complex & Hemitian: x^HAx = \sum \sum a_ij \bar{x}_i x_j
+
+Theorem
+
+An nxn real & symmetric A is P.D iff ANY One of the following is satisfied
+
+- all the eigenvalues are positive
+- all theupper-left sub-matrices have positive determinants
+- all the pivots (without row exchange) are positive
+
+pf)
+
+- Positive Definite → 1
+    
+    Assume x^TAx > 0 \forall_x \in R^n
+    Consider Ax=\lambda x → x^TAx = x^T\lambdax = \lambda||x||^2 >0 → \lambda > 0
+    
+- 1 → P.D
+    
+    real & symmetric A = Q\LambdaQ^T Q = (x_1 x_2 … x_n)
+    \Lambda → diagonal eigenvalues > 0, any x =c_1x_1 + … + c_nx_n \in R^n → Ax = \sum c_iAx_i = \sum c_i \lambda_i x_i
+    → x^TAx = (\sum c_jx_j^T) (\sum c_i\lambda_ix_i) = \sum \sum c_j c_i \lambda_i (x_j^T x_i) = \sum \lambda_I c_i ^2 > 0  (since all \lambda_i > 0)
+    
+- PD → 2
+    
+    To show det(A_k) > 0, A is P.D i.e. x^TAx > 0
+    Consider thos x = (* ; * ; … ; * ; 0 ; 0 ; … ; 0) → * : k, 0 : n-k = (x_k ; 0)
+    x^TAx = (x_k^T 0) A (x_k ; 0) = (x_k^T 0) (A_k * ; * *) (x_k ; 0) = x_k^T A_k x_k > 0 → A_k is postivie definite → A_k is positive definite → by 1, A_k’s eigenvalues are positive → its determinant is positive
+    
+- 3 → 1
+    
+    all pivots are positive → A = LDL^T
+    Thus, x^TAx = x^TLDL^Tx = (L^Tx)^TD(L^Tx) = y^TDy
+    D → pivots >0 an the diagonal
+    \sum d_k y_k^2 > 0
+    
+
+Summary
+
+A is real & symmetric nxn matrix, x^TAx > 0 \forall_x ≠ 0
+Quadratic form
+
+- all \lambda_i > 0
+- det(A_k) > 0 \forall_k = 0,1,..
+- all d_k > 0 \forall_k = 1,2,…
+
+Theorem
+
+A is P.D iff A = R^TR (where R is nxn non-singular mat)
+
+pf)
+
+A = Q\LambdaQ^T = Q\sqrt{\Lambda}\sqrt{\Lambda}Q^T = Q\sqrt{\Lambda}(Q\sqrt{\Lambda})^T = RR^T
+
+x^TAx = x^TR^TRx = (Rx)^T(Rx) = ||Rx||^2 ≥ 0
+||Rx|| = 0 ↔ Rx = 0 ↔ x = 0
+
+Q. Let A & B P.D → A+B P.D? Yes x^T(A+B)x >0 → x^TAx + x^TBx >0
+
+ex) A = (2 1 ; 1 2) → \lambda_1 +\lambda_2 = 4, \lambda_1 \lambda_2 = 3 → \lambda = 1, 3
+
+A-3I = (-1 1 ; 1 -1) → x_1 = (1 ; 1) 1/\sqrt{2}
+A-I = (1 1 ; 1 1) → x_2 = (1 ; -1) 1/frac{2}
+→ A = 1/\sqrt{2} (1 1 ; 1 -1) (3 0 ; 0 1) 1/\sqrt{2} (1 1 ; 1 -1) = (2 1 ; 1 2)
+
+Put R = (\sqrt{3} 0 ; 0 1) 1/\sqrt{2} ( 1 1 ; 1 -1) = 1/\sqrt{2} (\sqrt{3} \sqrt{3} ; 1 -1)
+Then R^TR = 1/2 (4 2 ; 2 4) = A
+
+Singular Value Decomposition (SVD)
+
+Give any matrix A over R of size mxn
+We want to find two orthogonal matrix
+A = U \Sigma V^T
+mxn mxm mxn nxn, where \Sigma is diagonal
+
+Note)
+1 ↔ AV = U\Sigma since V^{-1} = V^T
+2 if A over C then ↔ AV = U\Sigma ↔ A = U\SigmaV^H U, V are unitary matrices
+3 What we really want:
+A: v\inR^n → Av = u. Linear Transformation that maps from R(A) to C(A) → dim = rank A, dim = r
+
+SVD
+
+We want to choose a special orthonormal basis v_1, v_2, … v_r such that Av_1, Av_2, …, Av_r are orthogonal, or orthonormal
+
+Av_1 = \sigma_1 u_1
+Av_2 = \sigma_2 u_2
+…
+Av_r = \sigma_r u_r
+
+where v_1, …, v_r, v_r+1, …, v_n are orthonormal u_1, …, u_r, …, u_m are orthonormal.
+v_1, …, v_r : R(A), v_r+1, …, v_n : N(A)
+u_1, …, u_r : C(A), u_r+1, …, u_m : N(A^T)
+
+A[v_1 … v_n] = [u_1 … u_m][ \sigma_1 … 0 ; … ]
+
+- [v_1 … v_n] : V
+- [u_1 … u_m] : U
+- [\sigma_1 … 0 ; … ] : \Sigma
+
+A = U\SigmaV^T
+
+\Sigma : mxn matrix, \sigma_1 ≥ \sigma_2 ≥ … > \sigma_r ≥ 0 → sigular value of A
+
+Some Observation
+
+- Lemma 1.
+    - If A is real, then both A^TA & AA^T are real and Symmetric
+    - pf) (A^TA)^T = A^T(A^T)^T = A^TA : (nxn), AA^T : (mxm)
+- Lemma 2.
+    - If A is real and symmetric (then A is “normal”) then A has n linearly independent eigenvectors which are orthogonal
+        
+        → its eigenvector matrix is an orthogonal
+        
+        → A = S\LambdaS^T
+        
+    - Note: This is an SVD when A is normal { real and symmetric ; or ; complex and hermition
+        
+        → U = V = S → S : Orthogonal or Unitary
+        
+- How to find U and V for non-normal A?
+    - Use A = U\SigmaV^T
+    - A^TA = (V\Sigma^TU^T)(U\SigmaV^T) ↔ A^TA = V\Sigma^2V^T
+    - AA^T = U\Sigma^2U^T
+- Lemma 3.
+    - Both A^TA and AA^T have the same eigenvalues.
+        
+        = A and A^T have the same Eigenvalues (when m=n)
+        
+    - pf) det(A^T-\lambda I) = det((A-\lambda I)^T) = det(A-\lambda I)
+
+Conclusion
+
+- V = (v_1, …, v_n) : eigenvector matrix of A^TA
+- U = (u_1, …, u_m) : eigenvector marix of AA^T
+- \Sigma : “positive” sgname roots of eigenvalues of AA^T (diagonal)
+
+Question) \Sigma^2 = ( 4 0 ; 0 1 ) = ( \sigma_1^2 0 ; 0 \sigma_2^2 ) → \Sigma = ( 2 0 ; 0 1 ) or ( -2 0 ; 0 1 ) or ( 2 0 ; 0 -1 ) or ( -2 0 ; 0 -1 ) → positive sqrt ( 2 0 ; 0 1 )
+
+Example) A = [ 2 2 ; -1 -1 ] → A^TA = [ 5 3 ; 3 5 ] → \lambda^2 - 10\lambda + 16 = 0 → \lambda_1 = 8, \lambda_2 = 2
+→ A^TA-8I = [ -3 3 ; 3 -3 ] → [ 1 ; 1 ] 1/\sqrt{2} = v_1
+→ A^TA - 2I = [ 3 3 ; 3 3 ] → [1 ; -1] 1/\sqrt{2} = v_2
+
+A = [ 2 2 ; -1 1 ] = [ 1 0 ; 0 1 ] [ \sqrt{8} 0 ; 0 \sqrt{2} ] [ 1/\sqrt{2} 1/\sqrt{2} ; 1/\sqrt{2} -1/\sqrt{2} ]
+Eigenvalue : \labmda = 3\pm i\sqrt{7}/2
+
+ex2) A = ( 2 2 ; 1 1 )
+→ R(A) = {a(1 ; 1) | a \in R}
+→ C(A) = {a(2 ; 1) | a \in R}
+
+SVD (2 2 ; 1 1)(1/sqrt{2} 1/sqrt{2} ; 1/sqrt{2} 1/sqrt{2}) = (2/\sqrt{5} 1/\sqrt{5} ; 1/\sqrt{5} -2/\sqrt{5})(\sqrt{10} 0 ; 0 0) → AV = U\Sigma
+
+R(A) : (1,1) 직선, N(A^T) : (1,-1) wlrtjs
+R(A) → 선형변환 → (1,2) 직선
+N(A^T) → 선형변환 → (1,-2) 직선
+
+---
+
+Theorem
+
+Given a set S
+
+- Any partitoin of S induces an eguivalence relation in which a~b iff a,b belong to the same part and a!~b otherwise
+- Any geuivalence relation on S induces a partition in which a part is an eguivalence class
+
+Congruence Relation (transformation)
+
+- Def) nxn real & symmetric A & B. A and B are said to be congruence if there exist a non-singular matrix P. A = P^TBP. A~B
+
+Remark
+
+- B → A =P^TBP is called “Congruence Transformation”
+- Congruence relation is on eguivalence relation
+    - reflexice : A = I\SigmaI
+    - symmetic : A = P^TBP → B = (P^{-1})^TA(P^{-1})
+    - transitive : A = P^TBP, B=Q^TCQ → A = (QP)^T (QP)
+
+Def. Congruence Normal Form (CNF) is a class representative of the form
+
+Theorem : A~B iff A_{CNF} = B_{CNF}
+
+corollary: Two congruence matrices A&B (real & symmetric) share the same p, m, z in ther CNF
+
+Thm : A(nxm, real, symmetric) is 
+
+- Positive Definite ↔ p = n ↔ m+z = 0
+- Positive semidefinite ↔ p+z = n ↔ m = 0
+
+ex) S = set of nxn matrices over R. A~B if there exist M \in S, non-singualr s.t. B = M^{-1}AM
+
+Def: The above eguivalence relation is called similarity Transformtation.
+If A~B (if B=M^{-1}AM for some M) then A&B are called Similar.
+
+Theorem : Suppose B = M^{-1}AM → \lambda is an eigenvlaue of A with corr. eigenvector x = My. if and only if \lambda is an eigenvalue of B.
+
+pf) By = \lambda y ↔ M^{-1}AMy = \lambday ↔ AMy = \lambda My ↔ Ax = \lambda x
+
+Theorem Similar Matrices represent the same linear transformation w.r.t different basis
+
+A, B (nxn) B = M^{-1}AM
+x → [B] → Bx = M^{-1}Ay
+→ [M] → y=Mx → [A] → Ay → [M^{-1}] → M^{-1}Ay
+
+Bx = M^{-1}AMx = M^{-1}Ay
+
+Schur’s Lemma (Triangulization)
+
+- Given A, nxn, any, there exists a unitary matrix U such that (over C) U^{-1}AU = T is triangular of the form
+→ A, T Similar
+    
+    [ upper triangluar form ] = [ … ; 0 … ; 0 0 … ; 0 0 0 … ; … ] → diagonal 값 : eigenvalue of A can be  made to apper on the diagonal of T
+    
+
+ex 1) A = [1 1 0 ; 2 1 1 ; 0 0 2]
+det(A-\lambda I) → \lambda_1 = 3, \lambda_2 = 2, \lambda_3 = -1
+Eigenvector matrix = S = (x_1 x_2 x_3) → A = S\LambdaS^{-1} or S^{-1}AS = \Lambda = diagonal (triangular)
+
+S : Orthogonality is not guaranted
+S is not orthogonal
+
+Se need GS process of orthogonalizatoin
+A = ( 1 2 0 ; 2 1 1 ; 0 0 2 ), \lambda_1 = 3
+→ ( -2 2 0 ; 2 -2 1 ; 0 0 -1 ) → X_1 = ( 1 ; 1 ; 0 ) → w_1 = ( 1/\sqrt{2} ; 1/\sqrt{2} ; 0 )
+w_2 = ( 1/\sqrt{2} ; -1/\sqrt{2} ; 0 ), w_3 = ( 0 ; 0 ; 1 ) → W^HAW = [1/\sqrt{2} 1/\sqrt{2} 0 ; 1/\sqrt{2} -1/\sqrt{2} 0 ; 0 0 1][ 1 2 0 ; 2 1 1 ; 0 0 2 ][ 1/\sqrt{2} 1/\sqrt{2} 0 ; 1/\sqrt{2} -1/\sqrt{2} 0 ; 0 0 1 ] = [3 0 1/\sqrt{2} ; 0 -1 -1/\sqrt{2} ; 0 0 2 ] = T
+
+ex 2) A = ( 2 5 1 ; 0 4 2 ; 0 -2 0 )
+det(A-\lambdaI) = 0 → \labmda_1 = _2 = *3 = 2
+A-\lambdaI = ( 0 5 1 ; 0 2 2 ; 0 -2 -2) → nullity = 1
+→ ( 0 5 1 ; 0 2 2 ; 0 -2 -2 )( a ; b ; c ) = ( 0 ; 0 ; 0 )
+→ b = c = 0 → x*1 = a(1 ; 0 ; 0)
+
+choose w_1 = (1 ; 0 ; 0), w_2 = (0 ; 1 ; 0), w_3 = (0 ; 0 ; 1)
+W = ( w_1 w_2 w_3 ) = I, the W^HAW = A
+i.e. W^HAW = A = [ 2 5 1 ; 0 4 2 ; 0 -2 0 ] → a_11 = \lambda_1
+→ A_1 [ 4 2 ; -2 0] (sub-matrix)
+A_1 = [4 2 ; -2 0] → \lambda_1 = 2 = 
+A_1 - \lambdaI = (2 2 ; -2 -2) x_1 = (1 ; -1)
+v_1 = (1/\sqrt{2} ; -1/\sqrt{2})
+v_2 = (1/\sqrt{2} ; 1/\sqrt{2})
+
+then V_1^H_1V_1 = (1/sqrt{2} -1/\sqrt{2} ; 1/\sqrt{2} 1/\sqrt{2})(4 2 ; -2 0)(1/\sqrt{2} 1/\sqrt{2} ; -1/\sqrt{2} 1/\sqrt{2}) = (2 4 ; 0 2) = T_1
+
+Naw, Put V = [ 1 0 0 ; 0(2x1) V_1(2x2) ] = [1 0 0 ; 0 1/\sqrt{2} 1/\sqrt{2} ; 0 -1/\sqrt{2} 1/\sqrt{2}]
+and see  V^HW^HAWV^H = V^HAV = [1 0 0 ; 0 1/\sqrt{2} 1/\sqrt{2} ; 0 -1/\sqrt{2} 1/\sqrt{2}][2 5 1 ; 0 4 2 ; 0 -2 0][1 0 0 0 1/\sqrt{2} 1/\sqrt{2} ; 0 -1/\sqrt{2} 1/\sqrt{2}] = [2 4/\sqrt{2} 6/\sqrt{2} ; 0 2 4 ; 0 0 2] = Triangular with \lambda_1 = _2 = _3 = x on the diagonal
+
+---
+
+Spectral Theorem
+
+- if A = A^T (real & symmetric) → Q^{-1}AQ = \Lmabda  = Q^TAQ
+→ A = Q\LambdaQ^{-1} = Q\LmabdaQ^T
+Q : Orthogonal matrix
+- if A=A^H (complex & hermition) → U^HAU=\Lambda → A = U\Lmabda U^H
+Here A = U \Lambda U^H = [u_1 u_2 … u_n][\lambda_1  0 … ; 0 \lambda_2 0 … ; … ; … \lambda_n][u_1^H ; u_2^H ; … ; u_n^H] = [\lambda_1u_1 … \lambda_n u_n][u_1^H ; … ; u_n^H]
+→ A = \lambda_1 u_1 u_1^H + \lambda_2 u_2 u_2^H + … + \lambda_n u_n u_n^H
+
+ex) A = ( 0 1 0 ; 1 0 0 ; 0 0 1) = A^T
+(1-\lambda)(\lambda^2-1) = 0 → \lambda = 1, -1 → \Lambda = ( 1 0 ; 0 -1 ) → A-I = ( -1 1 0 ; 1 -1 0 ; 0 0 0 ), A+I = (1 1 0 ; 1 1 0 ; 0 0 2), Q = (1/\sqrt{2} 0 1/\sqrt{2} ; 1/\sqrt{2} 0 -1/\sqrt{2} ; 0 1 0), Q^{-1} =Q^T = ( 1/\sqrt{2} 1/\sqrt{2} 0 ; 0 0 1 ; 1/\sqrt{2} -1/\sqrt{2} 0 )
+
+A = Q\LambdaQ^T = (1)(1/\sqrt{2} ; 1/\sqrt{2} ; 0)(1/\sqrt{2} 1/\sqrt{2} 0) + (1)( 0 ; 0 ; 1)( 0 0 1 ) + (-1)(1/\sqrt{2} ; -1/\sqrt{2} ; 0)(1/\sqrt{2} -1/\sqrt{2} 0) = (1)[ 1/2 1/2 0 ; 1/2 1/2 0 ; 0 0 1] + (-1)[1/2 -1/2 0 ; -1/2 1/2 0 ; 0 0 0] → rank2 and rank1
+
+---
+
+Def : N;nxn over C, is called “’normal” if NN^H=N^HN
+
+Theorem : N is noraml iff N has n linearly indepedent eigenvectors. (and orthogonal)
+
+Famous Normal Matrices
+
+- Real & Symmetric
+    - pf) A=A^T → AA^T = A^TA = A^2
+- Real & skew-symmetric A = -A^T
+- Complex & Hermition A = A^H
+- Complex & skey-Hermition A = -A^H
+- Real & Orthogonal A^{-1} = A^T
+- Complex & Unitary A^{-1} = A^H
+
+Properties of Normal
+
+- ||Ax|| = ||A^Hx|| for all x \in C^n
+    - pf) ||Ax||^2 = (Ax)^H(Ax) = x^HA^HAx = x^HAA^Hx = (A^Hx)^HA^Hx = ||A^Hx||^2
+- A-cI is also normal for every c \in C^n
+- Ax = \lambda x ↔ A^Hx = \bar{\labmda} x
+    - i.e. A&A^H have the same eigenvecctor
+- Ax_1 = \lambda_1 x_1 and Ax_2 = \lambda_2 x_2 and \lambda_1 ≠ \lambda_2 then x_1^Hx_2 = 0 (orthogonal)
+- A is normal ↔ the eigenvector matrix S is nxn and unitary
+    - pf) → By schur’s lemma, \exist unitary U. with U^HAU=T here U = (u_1 u_2 … u_n)
+    Now it is enough to proue the following. If u_1, u_2 , …, u_k-1 are eigenvectors of A, then so is u_k (2≤k≤n)
+    Assume Au_j = \lambda_ju_j for 1≤j≤k-1, A^Hu_j = \bar{\lambda_j}u_j for 1≤j≤k-1
+    AU=UT → A(u_1 u_2 … u_k … u_n) = (u_1 … u_n)(t_11 0 … ; 0 t_22 … ; … t_nn) → Au_k = U[t_1k ; t_2k ; … ; t_kk ; 0 … ; 0] = t_1ku_1 + t_2ku_2 + … + t_kku_k
+    On the other hHand
+    (t_ij) = T U^HAU = [u_1^H ; … u_n^H]A[u_1 … u_n] = [u_1^H ; … ; u_n^H][Au_1 … Au_n] ↔ t_{ij} = u_i^HAu_j
+    \therefore t_{jk} (in (*)) = u_j^HAu_k = (A^Hu_j)^H u_k = (\bar{\lambda}_ju_j)^H u_k = \lambda_j (u_j^Hu_k) = 0
+    therefore Au_k = t_kku_k end of claim
+    - pf) ← if U^HAU = \Lambda for some unitary U & diagonal \Lambda
+    then \Lambda^H\Lambda = \Lambda\Lambda^H → \Lambda is normal.
+    then, A = U\LambdaU^H is also normal, since AA^H = U\LambdaU^H(U\LambdaU^H)^H = U\Lambda\Lambda^HU^H = U\Lambda^H\LambdaU^H = A^HA
+
+Theorem : 2x2 matrix A over R is noraml
+↔ either
+
+- A is symmetric.
+- A is of the form [ a b ; -b a ]
+
+Summary : 2x2 real A is normal ↔
+
+- A is symmetric [ a b ; b d ]
+- A is skew-symmetric [ 0 b ; -b 0 ]
+- A is orthogonal 1/\sqrt{a^2+b^2}[ a b ; -b a ]
+- cA for c \in R and A is any of above
+
+Final Remarks
+
+| Complex Number | 2x2 matrix over R o f the form |
+| --- | --- |
+| c = a+bi | (a b ; -b a) = A : always normal |
+| |c|^2 = a^2+b^2 | det = a^2 + b^2 |
+- when det ≠ 0
+
+| Complex Number | 2x2 matrix over R o f the form |
+| --- | --- |
+| non-zero complex | non-singular matrix |
+- b ↔ -b
+
+| Complex Number | 2x2 matrix over R o f the form |
+| --- | --- |
+| c = a+bi → a-bi
+Complex conjugate | A^H (=A^T)
+(hermition) transpose |
+- a^2 + b^2 = 1
+
+| Complex Number | 2x2 matrix over R o f the form |
+| --- | --- |
+| 단위원 위의 복소수 | Unitary |
+- b = 0
+
+| Complex Number | 2x2 matrix over R o f the form |
+| --- | --- |
+| real value | A = A^H : symmetric (hermition) |
+- b = 0, a>0
+
+| Complex Number | 2x2 matrix over R o f the form |
+| --- | --- |
+| positive real | positive definite |
+- a = 0
+
+| Complex Number | 2x2 matrix over R o f the form |
+| --- | --- |
+| pure imaginary | skew-symmetric
+A^H = -A^H |
