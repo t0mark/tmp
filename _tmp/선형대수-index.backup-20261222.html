@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>선형대수 기말 정리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root { --bg:#fafaf9; --panel:#fff; --ink:#1c1917; --muted:#78716c; --line:#e7e5e4; --accent:#2563eb;
+          --def:#eff6ff; --thm:#f5f3ff; --ex:#f7fee7; --fix:#fff7ed; --defb:#93c5fd; --thmb:#c4b5fd; --exb:#bef264; --fixb:#fdba74;
+          --geo:#0d9488; --geobg:#f0fdfa; --alg:#4f46e5; --algbg:#f8f8ff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1c1917; --panel:#262321; --ink:#f5f5f4; --muted:#a8a29e; --line:#3a3633; --accent:#60a5fa;
+            --def:#172036; --thm:#221b36; --ex:#1b2612; --fix:#2e1f10; --defb:#1e40af; --thmb:#5b21b6; --exb:#4d7c0f; --fixb:#9a3412;
+            --geo:#2dd4bf; --geobg:#132624; --alg:#a5b4fc; --algbg:#1e1d2e; }
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:16px; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15.5px/1.75 "Pretendard","Noto Sans KR",system-ui,sans-serif; }
+  .wrap { display:grid; grid-template-columns:260px minmax(0,1fr); max-width:1240px; margin:0 auto; }
+  nav { position:sticky; top:0; height:100vh; overflow:auto; padding:24px 14px 40px 18px; border-right:1px solid var(--line); font-size:13.5px; }
+  nav .home { color:var(--muted); text-decoration:none; font-size:13px; }
+  nav .home:hover { color:var(--accent); }
+  nav h2 { font-size:15px; margin:14px 0 4px; }
+  nav .prog { color:var(--muted); font-size:12.5px; margin-bottom:10px; }
+  nav .bar { height:4px; background:var(--line); border-radius:2px; overflow:hidden; margin-bottom:12px; }
+  nav .bar i { display:block; height:100%; width:0; background:var(--accent); transition:width .2s; }
+  nav ol { list-style:none; padding:0; margin:0; }
+  nav li { display:flex; align-items:center; gap:6px; padding:2px 0; }
+  nav li.grp { margin-top:10px; color:var(--muted); font-size:12px; font-weight:600; }
+  nav a { color:inherit; text-decoration:none; flex:1; }
+  nav a:hover { color:var(--accent); }
+  nav li.done a { color:var(--muted); text-decoration:line-through; }
+  nav input { margin:0; accent-color:var(--accent); }
+  main { padding:28px 32px 80px; min-width:0; }
+  header.top h1 { font-size:26px; margin:0 0 4px; }
+  header.top p { color:var(--muted); margin:0 0 6px; }
+  section { border-top:1px solid var(--line); padding-top:18px; margin-top:38px; }
+  section > h2 { font-size:21px; margin:0 0 2px; }
+  section > h2 small { color:var(--muted); font-weight:400; font-size:14px; margin-left:6px; }
+  .oneline { font-size:16px; font-weight:600; margin:6px 0 12px; padding:8px 12px; border-radius:8px; background:var(--panel); border:1px solid var(--line); }
+  h3 { font-size:16px; margin:18px 0 6px; }
+  .lens { border-radius:10px; padding:4px 16px 10px; margin:14px 0; border:1px solid var(--line); }
+  .lens > .lh { display:inline-block; font-size:12.5px; font-weight:700; letter-spacing:.02em; color:#fff; padding:2px 10px; border-radius:0 0 8px 8px; margin:-4px 0 6px; }
+  .geo { background:var(--geobg); } .geo > .lh { background:var(--geo); }
+  .alg { background:var(--algbg); } .alg > .lh { background:var(--alg); }
+  @media (prefers-color-scheme: dark) { .lens > .lh { color:#111; } }
+  figure { margin:10px 0; }
+  figure img { display:block; max-width:100%; height:auto; border-radius:10px; border:1px solid var(--line); }
+  figure figcaption { font-size:13px; color:var(--muted); margin-top:4px; }
+  .box { border-left:4px solid; border-radius:8px; padding:8px 14px; margin:10px 0; overflow-x:auto; }
+  .box > b.tag { display:inline-block; font-size:12px; font-weight:700; margin-right:6px; }
+  .def { background:var(--def); border-color:var(--defb); }
+  .thm { background:var(--thm); border-color:var(--thmb); }
+  .ex  { background:var(--ex);  border-color:var(--exb); }
+  .fix { background:var(--fix); border-color:var(--fixb); font-size:14.5px; }
+  .box p, .lens p { margin:6px 0; }
+  .box ul, .box ol, .lens ul, .lens ol { margin:6px 0; padding-left:22px; }
+  details { margin:6px 0; }
+  details summary { cursor:pointer; color:var(--accent); font-size:14px; }
+  table { border-collapse:collapse; width:100%; margin:10px 0; font-size:14.5px; display:block; overflow-x:auto; }
+  th, td { border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--panel); }
+  .muted { color:var(--muted); }
+  .key { font-weight:700; color:var(--geo); }
+  .katex-display { margin:.6em 0; overflow-x:auto; overflow-y:hidden; padding:2px 0; }
+  .note { color:var(--muted); font-size:13.5px; }
+  @media (max-width:860px) {
+    .wrap { grid-template-columns:1fr; }
+    nav { position:static; height:auto; border-right:0; border-bottom:1px solid var(--line); }
+    main { padding:20px 14px 60px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="home" href="../">← 전체 작업</a>
+  <h2>선형대수 기말 정리</h2>
+  <div class="prog" id="prog"></div>
+  <div class="bar"><i id="bar"></i></div>
+  <ol id="toc"></ol>
+</nav>
+
+<main>
+<header class="top">
+  <h1>선형대수 기말 정리</h1>
+  <p>수업 노트 중 기말 범위를 노트 순서대로 정리했습니다. 개념마다 <b style="color:var(--geo)">기하적 해석</b>(공간이 어떻게 변하나)을 먼저, <b style="color:var(--alg)">대수적 해석</b>(정의·정리·계산)을 그 다음에 둡니다.</p>
+  <p>사전 지식이 부족하면 <b>00 → 기초 다지기 B1~B6</b>(부분공간, 기저·차원, 행/열 그림, 네 기본 부분공간, $Ax=b$ 해 구조, 용어 사전)부터 읽고 본론으로 넘어가세요.</p>
+  <p class="note">박스 색: <span style="color:var(--defb)">■</span> 정의 · <span style="color:var(--thmb)">■</span> 정리 · <span style="color:var(--exb)">■</span> 예제 · <span style="color:var(--fixb)">■</span> 노트 수정 (노트의 오타·계산 실수를 검산해 고친 곳). 왼쪽 체크박스로 진도 표시 (이 브라우저에 저장).</p>
+</header>
+
+<!-- ================= 00 ================= -->
+<section id="s-lens" data-grp="시작하기">
+<h2>00. 행렬을 기하적으로 보는 법 <small>먼저 읽기</small></h2>
+<p class="oneline">행렬 = 공간을 변형하는 기계. <span class="key">열을 보면 기저벡터가 어디로 가는지 보인다.</span></p>
+
+<div class="lens geo"><div class="lh">기하적 해석</div>
+<figure><img src="figs/f00-matrix-map.svg" alt="표준 격자가 A에 의해 기울어진 격자로 바뀌는 그림"></figure>
+<ul>
+<li><b>1열 = $e_1$이 가는 곳, 2열 = $e_2$가 가는 곳.</b> 이 두 개만 알면 변환 전체가 정해진다.</li>
+<li>$Ax=x_1(\text{1열})+x_2(\text{2열})$: $x$를 "표준 격자에서 몇 칸"으로 읽고, <b>변형된 격자에서 같은 칸 수</b>만큼 가면 $Ax$.</li>
+<li><b>선형</b> = 원점은 그대로, 격자선은 평행·등간격 유지 (휘거나 평행이동하지 않음).</li>
+<li>$|\det A|$ = 넓이(부피) 배율. $\det A\lt0$이면 뒤집힘, $\det A=0$이면 납작해짐 (차원이 줄어듦).</li>
+<li>$AB$ = <b>$B$ 먼저</b>, 그 다음 $A$ (오른쪽부터 적용).</li>
+</ul>
+<h3>기본 변환 사전</h3>
+<table>
+<tr><th>변환</th><th>행렬 예</th><th>공간에 하는 일</th><th>고유값</th></tr>
+<tr><td>늘이기</td><td>$\begin{bmatrix}3&0\\0&1\end{bmatrix}$</td><td>$x$축 방향만 3배</td><td>3, 1 (실수)</td></tr>
+<tr><td>회전</td><td>$\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}$</td><td>모양 그대로 $\theta$만큼 돌림</td><td>$e^{\pm i\theta}$ (복소)</td></tr>
+<tr><td>반사</td><td>$\frac15\begin{bmatrix}-3&4\\4&3\end{bmatrix}$</td><td>직선을 거울로 뒤집음</td><td>1, −1</td></tr>
+<tr><td>전단(shear)</td><td>$\begin{bmatrix}1&1\\0&1\end{bmatrix}$</td><td>위로 갈수록 옆으로 밀기</td><td>1 (고유벡터 1개)</td></tr>
+<tr><td>사영</td><td>$\begin{bmatrix}1&0\\0&0\end{bmatrix}$</td><td>한 직선 위로 눌러 납작하게</td><td>1, 0</td></tr>
+</table>
+<p class="note">이 다섯 가지가 뒤에서 계속 나온다: 대칭행렬 = 수직 축 따라 늘이기, 직교행렬 = 회전·반사, SVD = 회전 → 늘이기 → 회전, 사영행렬 = 누르기.</p>
+</div>
+
+<div class="lens alg"><div class="lh">대수적 해석</div>
+<ul>
+<li>$Ax=b$ = "어떤 $x$를 $A$로 옮기면 $b$가 되나?"</li>
+<li>해가 있다 $\iff$ $b$가 열들의 일차결합 $\iff$ $b\in C(A)$ (변형된 격자가 닿는 곳에 $b$가 있다).</li>
+<li>해가 유일하다 $\iff$ 납작해지는 방향이 없다 $\iff$ $N(A)=\{0\}$.</li>
+</ul>
+<p class="note">$C(A)$, $N(A)$가 낯설면 바로 아래 <b>기초 다지기 B1~B6</b>을 먼저 보세요.</p>
+</div>
+</section>
+
+<!-- ================= B1 ================= -->
+<section id="s-b1" data-grp="기초 다지기">
+<h2>B1. 벡터공간 · 부분공간 · span <small>기초</small></h2>
+<p class="oneline">부분공간 = 원점을 지나는 "평평한" 공간 (점 · 직선 · 평면 …). <span class="key">span = 주어진 벡터들을 늘이고 더해서 닿는 모든 곳.</span></p>
+
+<div class="lens geo"><div class="lh">기하적 해석</div>
+<figure><img src="figs/fb1-span-independence.svg" alt="벡터 하나의 span은 직선, 독립인 두 벡터의 span은 평면, 같은 방향 두 벡터의 span은 직선"></figure>
+<ul>
+<li>$\mathbb R^2$의 부분공간은 딱 세 종류: $\{0\}$, 원점을 지나는 직선, $\mathbb R^2$ 전체. $\mathbb R^3$에는 여기에 <b>원점을 지나는 평면</b>이 추가된다.</li>
+<li><b>왜 원점을 지나야 하나</b>: 어떤 벡터든 0배 하면 원점이다. 원점이 빠져 있으면 "스칼라배 해도 안에 남는다"가 깨진다. 직선 $x+y=1$은 부분공간이 아니다.</li>
+<li><b>왜 평평해야 하나</b>: 휘어 있으면 두 벡터를 더한 결과가 곡선 밖으로 튀어 나간다.</li>
+<li><b>span</b>: span{v} = $v$를 늘이고 줄이고 뒤집어서 닿는 곳 = 직선 (왼쪽). span{v, w} = 두 방향으로 걸어 닿는 곳 = 평면 (가운데). $w$가 $v$와 같은 방향이면 새로 닿는 곳이 없다 (오른쪽).</li>
+<li>이 자료에 나오는 Im, Ker, $C(A)$, $N(A)$, $U^\perp$는 <b>전부 부분공간</b>이다. 즉 전부 "원점을 지나는 직선 / 평면 / …" 모양이다.</li>
+</ul>
+</div>
+
+<div class="lens alg"><div class="lh">대수적 해석</div>
+<div class="box def"><b class="tag">정의</b>
+<ul>
+<li><b>체(field) $\mathbb F$</b>: 사칙연산이 되는 수 체계. $\mathbb R$, $\mathbb C$, 그리고 $\mathbb F_5=\{0,1,2,3,4\}$ (mod 5로 계산하는 수 체계, 뒤의 1절 쌍대공간 예제에서 나옴).</li>
+<li><b>벡터공간 $V$</b> ($\mathbb F$ 위): 덧셈과 스칼라배가 정의되고, 결과가 다시 $V$ 안에 있으며 (닫힘), 교환·결합·영벡터·역원·분배 법칙을 만족하는 집합.
+<br><span class="note">예: $\mathbb R^n$, $n$차 이하 다항식 전체 $P_n$ (다항식끼리 더하거나 상수배해도 다항식), $m\times n$ 행렬 전체. "화살표"가 아니어도 위 규칙만 맞으면 벡터다.</span></li>
+<li><b>부분공간 $W\le V$</b>: ① $0\in W$ &nbsp;② $u,v\in W\Rightarrow u+v\in W$ &nbsp;③ $v\in W\Rightarrow cv\in W$</li>
+<li><b>일차결합</b> $c_1v_1+\dots+c_kv_k$. &nbsp;<b>$\operatorname{span}\{v_1,\dots,v_k\}$</b> = 일차결합 전체. 항상 부분공간 (그 벡터들을 품는 가장 작은 부분공간).</li>
+</ul></div>
+<div class="box ex"><b class="tag">예제</b> 부분공간인가?
+<ul>
+<li>$W_1=\{(x,y,z)\mid x+y+z=0\}$: $0\in W_1$, 합이 0인 것끼리 더해도 합 0, 상수배해도 0 → <b>부분공간</b> (원점 지나는 평면)</li>
+<li>$W_2=\{x+y+z=1\}$: $0\notin W_2$ → <b>아님</b></li>
+<li>$W_3=\{(x,y)\mid xy=0\}$ (두 좌표축의 합집합): $(1,0)+(0,1)=(1,1)\notin W_3$ → <b>아님</b> (덧셈 닫힘 깨짐)</li>
+</ul></div>
+<div class="box ex"><b class="tag">예제</b> span에 속하나?
+<p>$(1,2,3)\in\operatorname{span}\{(1,0,1),(0,1,1)\}$? &nbsp;$c_1(1,0,1)+c_2(0,1,1)=(c_1,\ c_2,\ c_1+c_2)$ → $c_1=1,\ c_2=2$, 셋째 $1+2=3$ ✓ <b>속함</b>.</p>
+<p>$(1,2,4)$는 셋째 성분이 $3\ne4$ → <b>안 속함</b>.</p>
+<p class="note">"span에 속하나?" = "연립방정식에 해가 있나?" — 이게 뒤에서 $b\in C(A)$ 판정이 된다 (B4, B5).</p>
+</div>
+</div>
+</section>
+
+<!-- ================= B2 ================= -->
+<section id="s-b2" data-grp="기초 다지기">
+<h2>B2. 일차독립 · 기저 · 차원 <small>기초</small></h2>
+<p class="oneline">독립 = 쓸모없는 벡터가 없다. 기저 = 공간을 빠짐없이 덮는 최소한의 벡터 묶음 = 좌표축. <span class="key">차원 = 기저 벡터 개수 = 움직일 수 있는 방향 수.</span></p>
+
+<div class="lens geo"><div class="lh">기하적 해석</div>
+<ul>
+<li><b>독립</b>: 벡터를 하나 추가할 때마다 <b>새 방향</b>이 하나씩 생긴다 (B1 그림 가운데). <b>종속</b>: 어떤 벡터가 이미 다른 벡터들의 span 안에 있어서 아무것도 보태지 않는다 (B1 그림 오른쪽).</li>
+<li>$\mathbb R^3$에서 세 벡터가 종속 $\iff$ 셋이 한 평면(또는 직선) 위에 있다 $\iff$ 세 벡터가 만드는 평행육면체가 납작해서 부피 0 $\iff$ $\det=0$.</li>
+<li><b>기저</b> = 그 공간에 까는 격자의 눈금 벡터. B1 가운데 그림처럼 $v,w$를 기저로 잡으면 평면의 모든 점이 "$v$ 방향 몇 칸, $w$ 방향 몇 칸"으로 <b>딱 한 가지</b>로 적힌다. 이게 좌표다.</li>
+<li>기저는 여러 가지로 고를 수 있지만 (격자 모양은 다양) <b>벡터 개수는 항상 같다</b>. 그 개수가 차원: 직선 1, 평면 2, 공간 3.</li>
+</ul>
+</div>
+
+<div class="lens alg"><div class="lh">대수적 해석</div>
+<div class="box def"><b class="tag">정의</b>
+<ul>
+<li><b>일차독립</b>: $c_1v_1+\dots+c_kv_k=0\Rightarrow c_1=\dots=c_k=0$. 즉 0을 만드는 방법이 "전부 0배"뿐.
+<br><span class="note">종속이면 0 아닌 $c_i$가 있고, 그 식을 $v_i$에 대해 풀면 $v_i$가 나머지의 일차결합 = 쓸모없는 벡터.</span></li>
+<li><b>기저</b> = 독립 + span이 $V$ 전체. &nbsp;<b>$\dim V$</b> = 기저 원소 개수.</li>
+<li>기저에 대한 <b>좌표는 유일</b>: $\sum a_iv_i=\sum b_iv_i$이면 빼서 $\sum(a_i-b_i)v_i=0$ → 독립이라 $a_i=b_i$.</li>
+</ul></div>
+<div class="box thm"><b class="tag">정리</b> $\dim V=n$이면
+<ol>
+<li>$n+1$개 이상의 벡터는 반드시 종속</li>
+<li>$n-1$개 이하로는 $V$를 다 못 덮음</li>
+<li>독립인 $n$개는 자동으로 기저 (span 확인 불필요)</li>
+</ol></div>
+<div class="box thm"><b class="tag">판정법</b> 벡터들을 <b>열</b>로 세운 행렬 $A$를 소거했을 때
+<p>모든 열에 피벗 $\iff$ 독립 $\iff$ $Ax=0$의 해가 $x=0$뿐 $\iff$ $N(A)=\{0\}$ &nbsp;<span class="note">(정사각이면 $\iff\det A\ne0$)</span></p></div>
+<div class="box ex"><b class="tag">예제</b>
+<ul>
+<li>$(1,0,1),(0,1,1),(1,1,2)$: 셋째 = 첫째 + 둘째 → <b>종속</b>. 소거: $\begin{bmatrix}1&0&1\\0&1&1\\1&1&2\end{bmatrix}\to\begin{bmatrix}1&0&1\\0&1&1\\0&0&0\end{bmatrix}$ 피벗 2개 → span은 2차원 평면.</li>
+<li>표준기저 $e_1,\dots,e_n$ → $\dim\mathbb R^n=n$. &nbsp;$P_n$의 기저 $\{1,x,\dots,x^n\}$ → $\dim P_n=n+1$. &nbsp;$m\times n$ 행렬 공간 → $\dim=mn$.</li>
+</ul></div>
+<p><b>rank</b> = 독립인 열의 최대 개수 = 피벗 개수 = 열공간의 차원. (B4에서 다시)</p>
+</div>
+</section>
+
+<!-- ================= B3 ================= -->
+<section id="s-b3" data-grp="기초 다지기">
+<h2>B3. Ax를 읽는 두 가지 방법 <small>행 그림 · 열 그림</small></h2>
+<p class="oneline">행으로 읽으면 "내적 $m$개", 열로 읽으면 "열들의 일차결합". <span class="key">행 그림은 $N(A)$·$R(A)$를, 열 그림은 $C(A)$를 설명한다.</span></p>
+
+<div class="lens geo"><div class="lh">기하적 해석</div>
+<figure><img src="figs/fb2-row-column-picture.svg" alt="같은 연립방정식을 두 직선의 교점과 열벡터의 조합으로 푼 그림"></figure>
+<ul>
+<li><b>행 그림</b> (입력 공간 $x$에서 보기): 방정식 하나 = 직선 하나 ($\mathbb R^3$에서는 평면 하나). 해 = 모든 직선이 만나는 점. 각 직선은 그 <b>행 벡터에 수직</b>이다 ($2x-y=1$은 $(2,-1)$에 수직).</li>
+<li><b>열 그림</b> (출력 공간에서 보기): $x$의 성분 = 각 열을 몇 배 할지. 해 = 열들을 늘여 더해서 $b$에 도착하는 비율.</li>
+<li><b>해가 없을 때</b>: 행 그림에서는 직선들이 평행해서 안 만난다. 열 그림에서는 열들이 한 방향뿐이라 $b$ 쪽으로 못 간다. 같은 사건을 두 공간에서 본 것이다.</li>
+<li>00절의 "격자 변형" 그림은 열 그림을 늘린 것이다: 열 = 기저벡터가 가는 곳.</li>
+</ul>
+</div>
+
+<div class="lens alg"><div class="lh">대수적 해석</div>
+$$Ax=\begin{bmatrix}(\text{1행})\cdot x\\ \vdots\\ (m\text{행})\cdot x\end{bmatrix}=x_1(\text{1열})+x_2(\text{2열})+\cdots+x_n(n\text{열})$$
+<div class="box ex"><b class="tag">예제</b> $\begin{bmatrix}2&-1\\1&1\end{bmatrix}\begin{bmatrix}2\\3\end{bmatrix}$
+<p>행으로: $(2\cdot2-1\cdot3,\ 1\cdot2+1\cdot3)=(1,5)$ &nbsp;/&nbsp; 열로: $2\begin{bmatrix}2\\1\end{bmatrix}+3\begin{bmatrix}-1\\1\end{bmatrix}=\begin{bmatrix}1\\5\end{bmatrix}$ — 같은 계산, 묶는 순서만 다름.</p></div>
+<table>
+<tr><th></th><th>행 그림</th><th>열 그림</th></tr>
+<tr><th>보는 것</th><td>각 행과 $x$의 내적</td><td>열들의 일차결합</td></tr>
+<tr><th>그리는 곳</th><td>입력 공간 $\mathbb R^n$</td><td>출력 공간 $\mathbb R^m$</td></tr>
+<tr><th>$Ax=0$의 뜻</th><td>$x$가 <b>모든 행과 수직</b> → $N(A)\perp R(A)$</td><td>열들을 섞어 0을 만듦 → 열이 종속인가?</td></tr>
+<tr><th>$Ax=b$ 해 존재</th><td>직선(평면)들이 한 점에서 만남</td><td>$b\in C(A)$</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ================= B4 ================= -->
+<section id="s-b4" data-grp="기초 다지기">
+<h2>B4. 네 기본 부분공간 <small>C(A) · N(A) · R(A) · N(Aᵀ)</small></h2>
+<p class="oneline">$C(A)$ = Im = $A$가 닿을 수 있는 출력 전부. $N(A)$ = Ker = $A$가 0으로 지우는 입력 전부. <span class="key">나머지 둘은 $A^T$에 같은 질문을 한 것.</span></p>
+
+<div class="lens geo"><div class="lh">기하적 해석</div>
+<figure><img src="figs/f07-four-subspaces.svg" alt="입력 공간 R(A)⊕N(A)와 출력 공간 C(A)⊕N(Aᵀ)"></figure>
+<ul>
+<li>$m\times n$ 행렬 $A$는 <b>입력 $\mathbb R^n$ → 출력 $\mathbb R^m$</b>. 입력 쪽에 두 공간 ($R(A)$, $N(A)$), 출력 쪽에 두 공간 ($C(A)$, $N(A^T)$).</li>
+<li><b>$C(A)$ 열공간</b> = 00절에서 변형된 격자가 깔리는 곳. $Ax$는 항상 열들의 조합이므로 "가능한 출력 전부 = 열들의 조합 전부". 그래서 <b>$\operatorname{Im}A=C(A)$</b>.</li>
+<li><b>$N(A)$ 영공간</b> = 납작해져서 0으로 사라지는 입력 방향. 예: $A=\begin{bmatrix}1&2\\0.5&1\end{bmatrix}$이면 직선 $x+2y=0$ 위의 점이 전부 0으로 간다. <b>$\operatorname{Ker}A=N(A)$</b>.</li>
+<li><b>$R(A)$ 행공간</b> = $N(A)$에 수직인 방향 = $A$가 실제로 "느끼는" 입력 방향. $x$를 $R(A)$ 쪽으로 움직이면 $Ax$가 바뀌고, $N(A)$ 쪽으로 움직이면 안 바뀐다.</li>
+<li><b>$N(A^T)$ 왼쪽 영공간</b> = $C(A)$에 수직인 방향 = <b>어떤 입력으로도 못 닿는</b> 출력 방향.</li>
+<li>위 그림 ($A=\begin{bmatrix}2&2\\1&1\end{bmatrix}$, rank 1): 입력 평면 = $R(A)$ 직선 ⊥ $N(A)$ 직선, 출력 평면 = $C(A)$ 직선 ⊥ $N(A^T)$ 직선. 각 쪽이 "rank 차원 + 나머지 차원"으로 쪼개진다. (뒤의 5절 직교 부분공간에서 정리로 다시 나옴)</li>
+</ul>
+</div>
+
+<div class="lens alg"><div class="lh">대수적 해석</div>
+<table>
+<tr><th>이름</th><th>기호</th><th>선형변환으로 부르면</th><th>정의</th><th>사는 곳</th><th>차원</th></tr>
+<tr><td>열공간</td><td>$C(A)$</td><td>$\operatorname{Im}T_A$ (치역)</td><td>$\{Ax\mid x\in\mathbb R^n\}$ = span(열)</td><td>$\mathbb R^m$</td><td>$r$</td></tr>
+<tr><td>영공간</td><td>$N(A)$</td><td>$\operatorname{Ker}T_A$ (핵)</td><td>$\{x\mid Ax=0\}$</td><td>$\mathbb R^n$</td><td>$n-r$</td></tr>
+<tr><td>행공간</td><td>$R(A)=C(A^T)$</td><td>$\operatorname{Im}T_{A^T}$</td><td>span(행)</td><td>$\mathbb R^n$</td><td>$r$</td></tr>
+<tr><td>왼쪽 영공간</td><td>$N(A^T)$</td><td>$\operatorname{Ker}T_{A^T}$</td><td>$\{y\mid A^Ty=0\}=\{y\mid y^TA=0\}$</td><td>$\mathbb R^m$</td><td>$m-r$</td></tr>
+</table>
+<p class="note">$T_A$는 "$x\mapsto Ax$"라는 선형변환. 행렬 언어와 선형변환 언어는 같은 대상에 붙인 다른 이름이다 (B6 표).</p>
+<div class="box fix"><b class="tag">기호 주의</b> 이 노트에서 $R(A)$는 <b>행공간(Row space)</b>입니다. 다른 교재·자료에서는 $R(A)$가 치역(Range) = 열공간을 뜻하기도 하니, 문제에서 정의를 꼭 확인하세요. 이 자료는 노트 표기를 따릅니다.</div>
+<div class="box thm"><b class="tag">정리</b>
+<ul>
+<li>$\operatorname{rank}A$ = 피벗 개수 = $\dim C(A)=\dim R(A)$ (행 rank = 열 rank)</li>
+<li>$\dim R(A)+\dim N(A)=n$ (입력 쪽. rank-nullity 정리라 부르며, 뒤의 0절에서 선형변환 버전으로 다시 나옴), &nbsp;$\dim C(A)+\dim N(A^T)=m$ (출력 쪽)</li>
+</ul></div>
+<div class="box thm"><b class="tag">구하는 법</b> 소거해서 계단꼴 $U$(RREF)를 만든 뒤
+<ul>
+<li><b>$C(A)$</b>: $U$에서 피벗이 있는 열 번호를 보고, <b>원래 $A$의</b> 그 열들을 가져온다. <span class="note">(행 연산은 열공간을 바꾼다 → $U$의 열을 쓰면 틀림)</span></li>
+<li><b>$R(A)$</b>: $U$의 0 아닌 행들. <span class="note">(행 연산은 행끼리 섞기만 해서 행공간이 그대로)</span></li>
+<li><b>$N(A)$</b>: 자유변수(피벗 없는 열) 하나만 1, 나머지 자유변수 0으로 두고 풀기 → 이 <b>특수해</b>들이 기저.</li>
+<li><b>$N(A^T)$</b>: $A^T$에 같은 방법. 또는 소거 중 0행을 만든 행들의 조합.</li>
+</ul></div>
+<div class="box ex"><b class="tag">예제</b> $A=\begin{bmatrix}1&2&0&1\\2&4&1&3\\3&6&1&4\end{bmatrix}$ ($3\times4$)
+<p>소거: $R_2-2R_1,\ R_3-3R_1,\ R_3-R_2$ → $U=\begin{bmatrix}\boxed1&2&0&1\\0&0&\boxed1&1\\0&0&0&0\end{bmatrix}$ &nbsp;피벗 1·3열 → $r=2$, 자유변수 $x_2,x_4$</p>
+<ul>
+<li>$C(A)=\operatorname{span}\{(1,2,3),\ (0,1,1)\}\subset\mathbb R^3$ &nbsp;— 원래 $A$의 1·3열, 차원 2</li>
+<li>$R(A)=\operatorname{span}\{(1,2,0,1),\ (0,0,1,1)\}\subset\mathbb R^4$ &nbsp;— $U$의 0 아닌 행, 차원 2</li>
+<li>$N(A)$: $x_1+2x_2+x_4=0,\ x_3+x_4=0$ → $x=x_2(-2,1,0,0)+x_4(-1,0,-1,1)$, 차원 $4-2=2$</li>
+<li>$N(A^T)=\operatorname{span}\{(1,1,-1)\}\subset\mathbb R^3$ &nbsp;— 3행 = 1행 + 2행이라 $1\cdot r_1+1\cdot r_2-1\cdot r_3=0$, 차원 $3-2=1$</li>
+</ul>
+<p><b>검산</b>: $(1,2,0,1)\cdot(-2,1,0,0)=0$, $(1,2,0,1)\cdot(-1,0,-1,1)=0$, $(0,0,1,1)\cdot(-1,0,-1,1)=0$ … $R(A)\perp N(A)$. &nbsp;$(1,2,3)\cdot(1,1,-1)=0$, $(0,1,1)\cdot(1,1,-1)=0$ … $C(A)\perp N(A^T)$. → 이 수직 관계는 항상 성립한다 (뒤의 5절에서 정리로 다룸).</p>
+<p class="note">$U$의 1열 $(1,0,0)$은 $C(A)$에 없다: $(1,1,-1)$과 내적이 $1\ne0$. 그래서 열공간은 꼭 원래 $A$의 열로.</p>
+</div>
+</div>
+</section>
+
+<!-- ================= B5 ================= -->
+<section id="s-b5" data-grp="기초 다지기">
+<h2>B5. Ax = b의 해 <small>언제 있고, 몇 개인가</small></h2>
+<p class="oneline">해가 있다 $\iff b\in C(A)$. <span class="key">해 전체 = 특수해 하나 + $N(A)$.</span></p>
+
+<div class="lens geo"><div class="lh">기하적 해석</div>
+<figure><img src="figs/fb3-solution-set.svg" alt="해 집합은 영공간을 특수해만큼 평행이동한 직선"></figure>
+<ul>
+<li>해 집합 = $N(A)$를 $x_p$만큼 <b>평행이동</b>한 것. $b$를 바꾸면 빨간 직선과 평행한 다른 직선이 해 집합이 된다. 즉 입력 평면이 $N(A)$와 평행한 직선들로 쪼개지고, <b>직선 하나가 출력의 점 하나로</b> 간다 (뒤의 0절 그림이 이 모습을 여러 $b$에 대해 그린 것).</li>
+<li>$b\ne0$이면 해 집합은 원점을 안 지나므로 <b>부분공간이 아니다</b> (B1).</li>
+<li>$N(A)$가 직선이면 해도 직선만큼 무수히 많다. $N(A)=\{0\}$이면 평행이동해도 점 하나 → <b>유일</b>.</li>
+<li>$b$가 $C(A)$ 밖이면 (오른쪽 보라 점) 해가 없다. 이때 $C(A)$ 위에서 $b$에 가장 가까운 점으로 타협하는 방법이 최소제곱이다 (뒤의 3절에서 나옴).</li>
+</ul>
+</div>
+
+<div class="lens alg"><div class="lh">대수적 해석</div>
+<div class="box thm"><b class="tag">정리</b>
+<ol>
+<li>$Ax_p=b$이면 해 전체 $=\{x_p+x_n\mid x_n\in N(A)\}$. &nbsp;<span class="note">증명: $A(x-x_p)=b-b=0$ → $x-x_p\in N(A)$.</span></li>
+<li>해 존재 $\iff b\in C(A)\iff b\perp N(A^T)$ (모든 $y\in N(A^T)$에 대해 $y^Tb=0$).</li>
+</ol></div>
+<div class="box ex"><b class="tag">예제</b> B4의 $A$에서 ($y=(1,1,-1)$은 B4에서 구한 $N(A^T)$의 기저)
+<ul>
+<li>$b=(1,3,4)$: <b>내적</b> $y\cdot b=1\cdot1+1\cdot3+(-1)\cdot4=0$ → $b\perp N(A^T)$ → <b>해 있음</b>. 소거하면 $x_1+2x_2+x_4=1,\ x_3+x_4=1$. 자유변수 $=0$으로 두면 $x_p=(1,0,1,0)$.
+$$x=(1,0,1,0)+s(-2,1,0,0)+t(-1,0,-1,1)$$</li>
+<li>$b=(1,3,5)$: <b>내적</b> $y\cdot b=1+3-5\ne0$ → $b\notin C(A)$, <b>해 없음</b>.</li>
+</ul></div>
+<table>
+<tr><th>$m\times n$, rank $r$</th><th>모양</th><th>해의 개수</th><th>선형변환으로</th></tr>
+<tr><td>$r=m=n$</td><td>정사각 가역</td><td>항상 정확히 1개</td><td>1-1 &amp; onto (isomorphism)</td></tr>
+<tr><td>$r=n\lt m$</td><td>세로로 긴, 열 독립</td><td>0개 또는 1개</td><td>1-1만 → 해 없으면 최소제곱</td></tr>
+<tr><td>$r=m\lt n$</td><td>가로로 긴, 행 독립</td><td>항상 무수히 많음</td><td>onto만</td></tr>
+<tr><td>$r\lt m,\ r\lt n$</td><td>둘 다 아님</td><td>0개 또는 무수히 많음</td><td>둘 다 아님</td></tr>
+</table>
+<p class="note">1-1 $\iff N(A)=\{0\}\iff r=n$ &nbsp;·&nbsp; onto $\iff C(A)=\mathbb R^m\iff r=m$</p>
+</div>
+</section>
+
+<!-- ================= B6 ================= -->
+<section id="s-b6" data-grp="기초 다지기">
+<h2>B6. 기호 · 용어 사전 <small>찾아보기용</small></h2>
+<p class="oneline">같은 개념이 "선형변환 말"과 "행렬 말" 두 가지로 불린다. <span class="key">기저를 정하면 둘은 완전히 같은 이야기.</span></p>
+<h3>선형변환 ↔ 행렬</h3>
+<table>
+<tr><th>선형변환 $T:V\to W$</th><th>행렬 $A$ ($m\times n$)</th><th>기하적 뜻</th></tr>
+<tr><td>$\operatorname{Im}T$ (치역, image, range)</td><td>$C(A)$ 열공간</td><td>닿을 수 있는 출력</td></tr>
+<tr><td>$\operatorname{Ker}T$ (핵, kernel)</td><td>$N(A)$ 영공간</td><td>0으로 사라지는 입력</td></tr>
+<tr><td>$\operatorname{rank}T=\dim\operatorname{Im}T$</td><td>$\operatorname{rank}A$ = 피벗 수</td><td>살아남는 차원</td></tr>
+<tr><td>$\operatorname{nullity}T=\dim\operatorname{Ker}T$</td><td>$n-r$ = 자유변수 수</td><td>찌그러져 사라지는 차원</td></tr>
+<tr><td>$\dim V$</td><td>$n$ (열 개수)</td><td>입력 차원</td></tr>
+<tr><td>1-1 (단사, injective)</td><td>$N(A)=\{0\}$, 열 독립, $r=n$</td><td>찌그러짐 없음</td></tr>
+<tr><td>onto (전사, surjective)</td><td>$C(A)=\mathbb R^m$, $r=m$</td><td>빈틈 없이 덮음</td></tr>
+<tr><td>isomorphism (동형)</td><td>정사각 · 가역</td><td>모양만 바뀐 같은 공간</td></tr>
+</table>
+<div class="box thm"><b class="tag">가역 동치 조건</b> $n\times n$ 행렬 $A$에 대해 아래는 모두 같은 말 (기하: <b>납작해지지 않는다</b>)
+<p>$A$ 가역 $\iff\det A\ne0\iff\operatorname{rank}A=n\iff$ 피벗 $n$개 $\iff N(A)=\{0\}\iff C(A)=\mathbb R^n\iff$ 열(행)이 독립 $\iff$ 0이 고유값이 아님 $\iff$ $Ax=b$가 항상 유일한 해</p></div>
+<h3>기호</h3>
+<table>
+<tr><th>기호</th><th>읽기 · 뜻</th></tr>
+<tr><td>$W\le V$</td><td>$W$는 $V$의 부분공간</td></tr>
+<tr><td>$\operatorname{span}\{v_i\}$</td><td>$v_i$들의 일차결합 전체</td></tr>
+<tr><td>$U\oplus W$</td><td>직합: $U+W$인데 겹치는 건 $0$뿐 → 분해 $v=u+w$가 유일</td></tr>
+<tr><td>$U^\perp$</td><td>$U$의 직교여공간: $U$의 모든 벡터와 수직인 벡터 전체</td></tr>
+<tr><td>$\delta_{ij}$</td><td>크로네커 델타: $i=j$면 1, 아니면 0</td></tr>
+<tr><td>$\mathbb F$, $\mathbb F_5$</td><td>체 (스칼라가 사는 곳). $\mathbb F_5$ = mod 5 정수</td></tr>
+<tr><td>$e_i$</td><td>표준기저: $i$번째 성분만 1</td></tr>
+<tr><td>$A^T$ / $A^H$</td><td>전치 / 켤레전치 ($\bar A^T$)</td></tr>
+<tr><td>$\iff$, $\Rightarrow$</td><td>필요충분 (서로 같은 말) / 이면</td></tr>
+<tr><td>$\forall$, $\exists$, $\in$, $\notin$</td><td>모든 / 존재 / 원소다 / 원소가 아니다</td></tr>
+</table>
+</section>
+
+<!-- ================= 0 ================= -->
+<section id="s-lt" data-grp="선형변환 · 쌍대공간">
+<h2>0. 선형변환 <small>Linear Transformation · HW3 1~5번 관련</small></h2>
+<p class="oneline">Ker = 0으로 찌그러지는 방향, Im = 결과가 깔리는 공간. <span class="key">찌그러진 차원 + 남은 차원 = 원래 차원.</span></p>
+<p class="note">노트에서는 중간 범위 끝부분이지만 HW3에서 다시 다루므로 포함했습니다. 부분공간·차원·Im·Ker가 낯설면 <a href="#s-b1">B1</a>~<a href="#s-b4">B4</a>를 먼저 보세요.</p>
+
+<div class="lens geo"><div class="lh">기하적 해석</div>
+<figure><img src="figs/f01-kernel.svg" alt="평행한 직선들이 각각 한 점으로 찌그러지는 그림"></figure>
+<ul>
+<li>$A=\begin{bmatrix}1&2\\0.5&1\end{bmatrix}$은 두 열이 같은 방향이라 평면 전체가 <b>한 직선(Im)</b> 위로 눌린다.</li>
+<li>빨간 직선(<b>Ker</b>) 위 점은 전부 원점으로 간다. 그와 평행한 직선 하나하나도 각각 점 하나로 찌그러진다.</li>
+<li><b>rank-nullity</b>: 2차원 입력 중 1차원(Ker 방향)이 사라지고 1차원(Im)이 살아남는다 → $2=1+1$. 차원은 "사라지거나 살아남거나" 둘 중 하나라서 합이 보존된다.</li>
+<li><b>1-1</b> = 찌그러지는 방향이 없음 ($\operatorname{Ker}=\{0\}$). <b>onto</b> = 결과가 목표 공간을 빈틈없이 덮음 ($\operatorname{Im}=W$).</li>
+<li><b>isomorphism</b> = 찌그러짐도 빈틈도 없음 → 모양만 바뀐 "같은 공간". 그래서 기저를 정하면 $V$를 $\mathbb F^n$과 똑같이 다룰 수 있다.</li>
+</ul>
+</div>
+
+<div class="lens alg"><div class="lh">대수적 해석</div>
+<div class="box def"><b class="tag">정의</b>
+<p>$f:V\to W$가 $f(x+y)=f(x)+f(y)$, $f(ax)=af(x)$를 만족하면 <b>선형변환</b>. $W=\mathbb F$이면 <b>linear functional</b>.</p>
+<p>$\operatorname{Im} f=\{w\mid \exists v,\ w=f(v)\}$, &nbsp;$\operatorname{Ker} f=\{v\mid f(v)=0\}$. 선형변환 = homomorphism, 1-1 & onto면 isomorphism.</p>
+</div>
+<div class="box thm"><b class="tag">정리</b>
+<ol>
+<li>$\operatorname{Im} f\le W$, $\operatorname{Ker} f\le V$ (둘 다 부분공간)</li>
+<li>$\dim V=\operatorname{rank} f+\operatorname{nullity} f$ &nbsp;($\operatorname{rank}=\dim\operatorname{Im}$, $\operatorname{nullity}=\dim\operatorname{Ker}$)</li>
+</ol>
+<details><summary>Im f가 부분공간인 이유</summary>
+<p>$w_1=f(v_1),\ w_2=f(v_2)$이면 $w_1+w_2=f(v_1+v_2)$, $aw_1=f(av_1)$ → 다시 Im 안.</p>
+</details>
+</div>
+<h3>선형변환과 행렬의 대응</h3>
+<ul>
+<li>기저 $B=\{v_1,\dots,v_n\}$를 정하면 $v=\sum a_iv_i$가 유일 → $V\leftrightarrow\mathbb F^n$.</li>
+<li>$T:V\to W$마다 $A_Tx=y\iff T(x)=y$인 행렬 $A_T$가 대응하고 $\operatorname{rank}T=\operatorname{rank}A_T$.</li>
+<li>$\dim V=n$이고 $\operatorname{rank}T=n$ ($\iff$ nullity 0)이면 non-singular.</li>
+<li>기저를 고정하면 <b>$V\to W$ 선형변환 전체 $\leftrightarrow$ $m\times n$ 행렬 전체</b> 1-1 대응.</li>
+</ul>
+<div class="box ex"><b class="tag">예제</b>
+<p>$T(x,y,z)=(x,x,y,y)$ → $A_T=\begin{bmatrix}1&0&0\\1&0&0\\0&1&0\\0&1&0\end{bmatrix}$ <span class="note">(열 = $e_1,e_2,e_3$가 가는 곳. $e_3\mapsto0$이라 Ker = $z$축)</span></p>
+<p>미분 $T(p)=p'$, $V=\{n$차 이하 다항식$\}$: $\sum a_ix^i\mapsto\sum ia_ix^{i-1}$. <span class="note">상수가 0으로 가므로 Ker = 상수함수 (1차원)</span></p>
+</div>
+</div>
+</section>
+
+<!-- ================= 1 ================= -->
+<section id="s-dual" data-grp="선형변환 · 쌍대공간">
+<h2>1. 쌍대공간과 전개공식 <small>Dual Space</small></h2>
+<p class="oneline">linear functional = 등고선이 평행·등간격인 "높이 함수". <span class="key">dual basis $f_i$ = $i$번째 좌표만 읽는 자.</span></p>
+
+<div class="lens geo"><div class="lh">기하적 해석</div>
+<figure><img src="figs/f02-dual-basis.svg" alt="기울어진 기저와 그 쌍대기저의 등고선"></figure>
+<ul>
+<li>linear functional $f:V\to\mathbb F$는 공간의 각 점에 숫자 하나를 매긴다. 선형이라 <b>$f=c$인 점들(등고선)이 평행·등간격인 직선(평면)</b>이 된다.</li>
+<li>dual basis $f_1$은 "$\alpha_1$ 방향 눈금"을 읽는 자. $f_1(\alpha_2)=0$이므로 <b>$f_1$의 등고선은 $\alpha_2$와 평행</b>: $\alpha_2$ 방향으로 아무리 가도 $f_1$ 값이 그대로다.</li>
+<li>전개공식 $\alpha=\sum f_i(\alpha)\alpha_i$: 좌표 = 각 자로 읽은 눈금. 그림에서 $\alpha=(3,1)$은 $f_1$ 눈금 2, $f_2$ 눈금 1 → $\alpha=2\alpha_1+\alpha_2$.</li>
+<li>기저가 직교가 아니면 좌표는 수직 그림자가 아니라 <b>다른 축과 평행하게</b> 읽는다. 기저가 정규직교면 $f_i(\alpha)=\langle q_i,\alpha\rangle$ (수직 그림자)로 같아진다 → Ch 3과 연결.</li>
+</ul>
+</div>
+
+<div class="lens alg"><div class="lh">대수적 해석</div>
+<div class="box def"><b class="tag">정의</b>
+<ul>
+<li><b>Dual space</b> $V^*$: $V$ 위 linear functional 전체. 예) $V=\mathbb F_5^3$에서 $f_\alpha(x,y,z)=ax+by+cz$ (mod 5).</li>
+<li><b>Dual basis</b> $B^*=\{f_1,\dots,f_n\}$: $f_i(\alpha_j)=\delta_{ij}$</li>
+</ul>
+</div>
+<div class="box thm"><b class="tag">정리</b>
+<p>$\dim V=\dim V^*$. &nbsp;<b>전개공식</b>:</p>
+$$\alpha=\sum_i f_i(\alpha)\,\alpha_i\quad(\forall\alpha\in V),\qquad f=\sum_i f(\alpha_i)\,f_i\quad(\forall f\in V^*)$$
+<details><summary>(1) 증명</summary><p>$\alpha=\sum c_i\alpha_i$에 $f_j$를 적용: $f_j(\alpha)=\sum c_i\delta_{ji}=c_j$.</p></details>
+</div>
+<div class="box ex"><b class="tag">예제</b>
+<p>표준기저의 dual: $f_1=x,\ f_2=y,\ f_3=z$.</p>
+<p>$B_2=\{(1,1,0),(1,0,1),(0,1,1)\}$의 dual <span class="muted">(풀이 보충)</span>: $g_1=\tfrac12(x+y-z),\ g_2=\tfrac12(x-y+z),\ g_3=\tfrac12(-x+y+z)$</p>
+<p><b>다항식 보간</b>: $p(1)=3,\ p(4)=-7,\ p(11)=16$. 평가 $p\mapsto p(t)$가 linear functional이고, Vandermonde 행렬로 푼다:</p>
+$$\begin{bmatrix}1&1&1\\16&4&1\\121&11&1\end{bmatrix}\begin{bmatrix}a\\b\\c\end{bmatrix}=\begin{bmatrix}3\\-7\\16\end{bmatrix}\ \Rightarrow\ p(x)=\tfrac{139}{210}x^2-\tfrac{93}{14}x+\tfrac{943}{105}$$
+</div>
+</div>
+</section>
+
+<!-- ================= 2 ================= -->
+<section id="s-norm" data-grp="Ch 3 직교성">
+<h2>2. 노름 · 거리 · 내적</h2>
+<p class="oneline">노름 = 길이, 거리 = 차이의 길이. <span class="key">내적 = 길이 × 그림자 길이 = $\|v\|\|w\|\cos\theta$.</span></p>
+
+<div class="lens geo"><div class="lh">기하적 해석</div>
+<figure><img src="figs/f03-norm-inner.svg" alt="L1, L2, L∞ 단위원과 내적의 그림자 해석"></figure>
+<ul>
+<li>노름은 "길이를 재는 규칙". 규칙에 따라 <b>길이 1인 점들(단위원)의 모양</b>이 다르다: $L_1$ 마름모, $L_2$ 원, $L_\infty$ 정사각형.</li>
+<li>내적 $\langle v,w\rangle$ = $v$의 길이 × ($w$를 $v$ 방향에 수직으로 비춘 그림자 길이). 양수면 같은 쪽, 음수면 반대쪽, <b>0이면 수직</b>.</li>
+<li><b>Schwarz 부등식</b> = 그림자는 원래 길이보다 길 수 없다 ($|\cos\theta|\le1$).</li>
+<li><b>삼각부등식</b> = 돌아가는 길($\|v\|+\|w\|$)이 직선 길($\|v+w\|$)보다 짧을 수 없다.</li>
+</ul>
+</div>
+
+<div class="lens alg"><div class="lh">대수적 해석</div>
+<div class="box def"><b class="tag">Norm</b> &nbsp;$\|v\|\ge0$, &nbsp;$\|v\|=0\iff v=0$, &nbsp;$\|av\|=|a|\|v\|$, &nbsp;$\|v+w\|\le\|v\|+\|w\|$
+<p class="note">예: $\|v\|_p=(|a|^p+|b|^p)^{1/p}$, $\|v\|=\max(|a|,|b|)$</p></div>
+<div class="box def"><b class="tag">Distance</b> $d(u,v)=\|u-v\|$: 대칭, $\ge0$, $=0\iff u=v$, 삼각부등식, $d(au,av)=|a|d(u,v)$. 거꾸로 $\|v\|=d(v,0)$.</div>
+<div class="box def"><b class="tag">Scalar product</b>
+<ol>
+<li>$\langle u,v\rangle=\langle v,u\rangle$ (복소: $\overline{\langle v,u\rangle}$)</li>
+<li>$\langle u,v+w\rangle=\langle u,v\rangle+\langle u,w\rangle$</li>
+<li>$\langle au,v\rangle=a\langle u,v\rangle$ (복소: $=\langle u,\bar av\rangle$)</li>
+<li>$\sqrt{\langle v,v\rangle}=\|v\|$가 노름</li>
+</ol>
+<p>$\mathbb R^n$: $\langle v,w\rangle=v^Tw=\sum v_iw_i$, &nbsp;$\langle u,v\rangle=0$이면 직교.</p>
+</div>
+<div class="box thm"><b class="tag">Schwarz</b> $|\langle v,w\rangle|\le\|v\|\|w\|$, 등호 $\iff$ 일차종속. 이로부터
+$$\|v+w\|^2=\|v\|^2+\|w\|^2+2\langle v,w\rangle\le(\|v\|+\|w\|)^2$$
+</div>
+<div class="box fix"><b class="tag">노트 수정</b> 노트의 "노름의 양의 거듭제곱도 노름"은 틀렸어요. $\|2v\|^2=4\|v\|^2$이라 동차성이 깨집니다.</div>
+</div>
+</section>
+
+<!-- ================= 3 ================= -->
+<section id="s-proj" data-grp="Ch 3 직교성">
+<h2>3. 사영과 최소제곱 <small>Projection &amp; Least Squares</small></h2>
+<p class="oneline">사영 = 수직으로 비춘 그림자 = 부분공간에서 가장 가까운 점. <span class="key">사영 $p$를 구할 때 쓰는 조건은 "오차 $e=u-p$가 부분공간과 수직" 하나뿐이고, 공식은 전부 여기서 나온다.</span></p>
+
+<div class="lens geo"><div class="lh">기하적 해석</div>
+<figure><img src="figs/f04-projection.svg" alt="직선 위 사영과 수직이 가장 가까운 이유"></figure>
+<ul>
+<li>$u$에서 직선(부분공간)으로 <b>수직으로</b> 떨어뜨린 점 $p$가 가장 가깝다. 비스듬히 떨어뜨리면 항상 더 멀다 (빗변이 더 길다).</li>
+<li><b>사영행렬 $P$ = 공간 전체를 $C(A)$ 위로 납작하게 누르는 변환.</b> $C(A)$ 위의 벡터는 그대로(고유값 1), 수직 방향은 0으로(고유값 0).</li>
+<li>$P^2=P$: 이미 그림자인 것을 또 비춰도 그대로 → "누르는" 변환이라는 뜻.</li>
+<li>$P^T=P$: 그 누르는 방향이 <b>수직</b>이라는 뜻. <b>모든 사영이 대칭인 건 아니다</b>. 비스듬히 누르는 사영은 $P^2=P$이지만 $P^T\ne P$이다.<br><span class="note">예: $P=\begin{bmatrix}1&1\\0&0\end{bmatrix}$, $P(x,y)=(x+y,0)$는 $x$축 위로 대각선 방향으로 누른다. $(0,1)\mapsto(1,0)$. 이 수업의 사영행렬 $A(A^TA)^{-1}A^T$는 수직 사영이라 항상 $P^T=P$.</span></li>
+</ul>
+<figure><img src="figs/f05-least-squares.svg" alt="평면 밖의 b를 평면에 사영하는 그림과 직선 맞추기"></figure>
+<ul>
+<li><b>최소제곱</b>: $Ax=b$의 해가 없다 = $b$가 $A$로 도달 가능한 곳($C(A)$ 평면) 밖에 있다. 그러면 평면 위에서 $b$에 가장 가까운 점 $p$로 타협한다.</li>
+<li>오른쪽 그림처럼 "점 3개를 지나는 직선 찾기"가 바로 이 문제다. 빨간 세로 오차들의 제곱합을 최소로 하는 것 = $b$를 $C(A)$에 수직으로 사영하는 것.</li>
+</ul>
+</div>
+
+<div class="lens alg"><div class="lh">대수적 해석</div>
+<ol>
+<li><b>직선 위로</b>: $\langle v,u-cv\rangle=0\Rightarrow c=\dfrac{v^Tu}{v^Tv}$, $p=cv$</li>
+<li><b>부분공간 위로</b> (기저를 열로 하는 $A$, rank $k$): $A^T(u-A\hat x)=0$
+$$\hat x=(A^TA)^{-1}A^Tu,\qquad p=A(A^TA)^{-1}A^Tu,\qquad P=A(A^TA)^{-1}A^T$$</li>
+</ol>
+<p><b>최소제곱해</b>: $b\notin C(A)$이면 $A\hat x=\hat b$ ($\hat b$ = $b$의 사영)을 푼다 → <b>$A^TA\hat x=A^Tb$</b> (정규방정식).</p>
+<div class="box ex"><b class="tag">예제</b> $A=\begin{bmatrix}1&1\\1&2\\1&3\end{bmatrix},\ b=(2,3,3)$
+<p>$A^TA=\begin{bmatrix}3&6\\6&14\end{bmatrix}$, $(A^TA)^{-1}=\begin{bmatrix}7/3&-1\\-1&1/2\end{bmatrix}$, $A^Tb=(8,17)$ → $\hat x=(5/3,\ 1/2)$, $\hat b=(13/6,\ 8/3,\ 19/6)$</p>
+<p class="note">= 직선 $y=\frac53+\frac12t$ (위 그림 오른쪽). 노트는 여기까지 계산 안 해서 보충.</p>
+</div>
+<div class="box thm"><b class="tag">정리</b> <b>수직</b> 사영행렬 $\iff$ $P^2=P$ 그리고 $P^T=P$
+<details><summary>증명</summary>
+<p>$P^2=A(A^TA)^{-1}A^TA(A^TA)^{-1}A^T=P$, $P^T=A((A^TA)^{-1})^TA^T=P$.</p>
+<p>역: $e=u-Pu$와 $Pc$의 내적 $u^T(I-P)^TPc=u^T(P-P^2)c=0$ → $e\perp C(P)$.</p>
+</details></div>
+<div class="box ex"><b class="tag">예제</b>
+<ul>
+<li>$A$가 가역 정사각이면 $P=I$ (이미 전체 공간이라 누를 게 없음).</li>
+<li>$P=\frac16\begin{bmatrix}5&2&-1\\2&2&2\\-1&2&5\end{bmatrix}$: $(1,-2,1)$에 수직인 평면 위로의 사영.</li>
+</ul></div>
+</div>
+</section>
+
+<!-- ================= 4 ================= -->
+<section id="s-qr" data-grp="Ch 3 직교성">
+<h2>4. 정규직교 · Gram-Schmidt · QR</h2>
+<p class="oneline">직교행렬 $Q$ = 공간을 찌그러뜨리지 않고 돌리거나 뒤집기만. <span class="key">G-S = 그림자를 빼서 수직만 남기기.</span></p>
+
+<div class="lens geo"><div class="lh">기하적 해석</div>
+<figure><img src="figs/f06-gram-schmidt.svg" alt="Gram-Schmidt 과정과 QR의 R 해석"></figure>
+<ul>
+<li><b>정규직교 기저</b> = 서로 수직이고 눈금이 1인 자들. 좌표가 그냥 그림자 길이 $\langle q_i,v\rangle$이다.</li>
+<li><b>직교행렬 $Q$</b>: 열(= 기저벡터가 가는 곳)이 서로 수직·길이 1 → 격자가 정사각형 그대로 돌아가거나 뒤집힐 뿐. 길이·각도·넓이 보존, 단위원 → 단위원.</li>
+<li><b>Gram-Schmidt</b>: 새 벡터 $v_2$에서 이미 만든 축 $q_1$ 방향 그림자를 빼면 $q_1$에 수직인 부분만 남는다 → 길이 1로 맞추면 $q_2$. 3차원이면 $q_1,q_2$ 평면에 대한 그림자를 뺀다.</li>
+<li><b>QR</b>: $R$ = 원래 벡터들을 새 직교축 $q$로 다시 읽은 좌표. $v_1$은 $q_1$만, $v_2$는 $q_1,q_2$만 쓰므로 <b>상삼각</b>.</li>
+<li>$Ax=b$를 QR로 풀 때: $Q$는 회전이라 되돌리기가 공짜($Q^T$), 남는 건 삼각행렬.</li>
+</ul>
+</div>
+
+<div class="lens alg"><div class="lh">대수적 해석</div>
+<div class="box def"><b class="tag">정의</b> $\langle q_i,q_j\rangle=\delta_{ij}$이면 orthonormal. 열이 orthonormal인 $Q$: $Q^TQ=I$, 정사각이면 $Q^{-1}=Q^T$. <span class="note">예: 회전, 치환행렬</span></div>
+<div class="box thm"><b class="tag">정리</b>
+<ul>
+<li>$\|Qx\|=\|x\|$ ($x^TQ^TQx=x^Tx$)</li>
+<li>직교 ⇒ 독립 (역은 거짓)</li>
+<li>$v=\sum a_iq_i\Rightarrow a_i=\langle q_i,v\rangle$</li>
+</ul></div>
+<p><b>Gram-Schmidt</b>: $q_1=\dfrac{v_1}{\|v_1\|}$, &nbsp;$x_j=v_j-\sum_{i\lt j}(q_i^Tv_j)q_i$, &nbsp;$q_j=\dfrac{x_j}{\|x_j\|}$</p>
+<div class="box ex"><b class="tag">예제</b> $v_1=(1,0,1),\ v_2=(1,0,0),\ v_3=(2,1,0)$
+<p>$q_1=\frac1{\sqrt2}(1,0,1)$ → $x_2=(1,0,0)-\frac12(1,0,1)$ → $q_2=\frac1{\sqrt2}(1,0,-1)$ → $x_3=(2,1,0)-(1,0,1)-(1,0,-1)=(0,1,0)=q_3$</p>
+</div>
+<div class="box thm"><b class="tag">QR</b> 열이 독립인 $A$ ($n\times m$) = $Q$ ($n\times m$, 정규직교 열) × $R$ ($m\times m$ 상삼각), $R_{ij}=q_i^Tv_j$
+$$\begin{bmatrix}1&1&2\\0&0&1\\1&0&0\end{bmatrix}=\begin{bmatrix}\frac1{\sqrt2}&\frac1{\sqrt2}&0\\0&0&1\\\frac1{\sqrt2}&-\frac1{\sqrt2}&0\end{bmatrix}\begin{bmatrix}\sqrt2&\frac1{\sqrt2}&\sqrt2\\0&\frac1{\sqrt2}&\sqrt2\\0&0&1\end{bmatrix}$$
+</div>
+<table>
+<tr><th>G-S → QR</th><td>$QRx=b\Rightarrow Rx=Q^Tb$ → 후진대입</td></tr>
+<tr><th>소거 → LU</th><td>$LUx=b\Rightarrow Ux=L^{-1}b$ → 후진대입</td></tr>
+</table>
+</div>
+</section>
+
+<!-- ================= 5 ================= -->
+<section id="s-perp" data-grp="Ch 3 직교성">
+<h2>5. 직교 부분공간 <small>네 부분공간의 큰 그림</small></h2>
+<p class="oneline">$A$는 행공간을 열공간으로 1-1로 옮기고, 영공간은 0으로 지운다. <span class="key">입력도 출력도 수직인 두 조각으로 나뉜다.</span></p>
+
+<div class="lens geo"><div class="lh">기하적 해석</div>
+<figure><img src="figs/f07-four-subspaces.svg" alt="입력 공간 R(A)⊕N(A)와 출력 공간 C(A)⊕N(Aᵀ)"></figure>
+<ul>
+<li>$Ax=0$은 "$x$가 $A$의 <b>모든 행과 수직</b>"이라는 뜻 → $N(A)\perp R(A)$.</li>
+<li>입력 $x$는 $x=x_r+x_n$으로 수직 분해된다. $A$는 $x_n$을 지우고 $x_r$만 $C(A)$로 옮긴다: $Ax=Ax_r$.</li>
+<li>$R(A)\to C(A)$는 <b>1-1 대응</b> (둘 다 rank 차원). 그래서 거꾸로 가는 길이 있고, 그게 <b>의사역행렬 $A^+$</b>: $b\mapsto x_r$.</li>
+<li>출력 쪽 $N(A^T)$는 $C(A)$에 수직인 방향 = <b>어떤 $x$로도 도달 못 하는 방향</b>. $b$에 이 성분이 있으면 $Ax=b$는 해가 없다 → 최소제곱으로 그 성분을 버린다.</li>
+</ul>
+</div>
+
+<div class="lens alg"><div class="lh">대수적 해석</div>
+<div class="box def"><b class="tag">정의</b> $U\perp W$ $\iff$ $u^Tw=0\ \forall u,w$. &nbsp;$U^\perp$ = $U$의 모든 벡터와 수직인 벡터 전체 (부분공간).</div>
+<div class="box thm"><b class="tag">정리 I~IV</b>
+<ol>
+<li>$N(A)\perp R(A)$ (in $\mathbb R^n$), $N(A^T)\perp C(A)$ (in $\mathbb R^m$)</li>
+<li>$U^\perp$는 부분공간</li>
+<li>$R(A)=N(A)^\perp$, $C(A)=N(A^T)^\perp$</li>
+<li>$V=U\oplus U^\perp$: $v=u+w$로 유일하게 분해</li>
+</ol>
+<p>추가: $(U^\perp)^\perp=U$, $U\cap U^\perp=\{0\}$</p></div>
+<div class="box ex"><b class="tag">예제</b> 모든 행이 $(1,2,3,4)$
+<p>$N(A)=\operatorname{span}\{(-2,1,0,0),(-3,0,1,0),(-4,0,0,1)\}$ (3차원), $R(A)=\operatorname{span}\{(1,2,3,4)\}$ → $\mathbb R^4=R(A)\oplus N(A)$</p>
+<p>$(1,0,1,0)$의 $R(A)$ 성분 $=\frac{4}{30}(1,2,3,4)=\frac2{15}(1,2,3,4)$, 나머지는 $N(A)$ 성분.</p></div>
+<div class="box fix"><b class="tag">노트 수정</b> $N(A)$ 셋째 기저는 $(4,0,0,1)$이 아니라 $(-4,0,0,1)$.</div>
+<p><b>의사역행렬</b>: $T_A$를 $R(A)$로 제한하면 $R(A)\to C(A)$ 1-1 & onto. $A$가 가역이면 그 역이 $A^{-1}$, 아니면 $A^+$ ($x\in R(A)$에 대해 $A^+Ax=x$). rank $A\lt n$이어도 정의된다.</p>
+</div>
+</section>
+
+<!-- ================= 6 ================= -->
+<section id="s-eig" data-grp="Ch 5 고유값">
+<h2>6. 고유값과 고유벡터</h2>
+<p class="oneline">고유벡터 = 변환 후에도 <b>같은 직선 위에 남는</b> 방향, 고유값 = 그 방향의 늘림 배율.</p>
+
+<div class="lens geo"><div class="lh">기하적 해석</div>
+<figure><img src="figs/f08-eigen.svg" alt="대칭, 전단, 반사에서의 고유벡터"></figure>
+<ul>
+<li>대부분 벡터는 변환 후 방향이 바뀐다 (회색 $x$ → 보라 $Ax$). 방향이 안 바뀌는 특별한 축이 <b>고유벡터</b>.</li>
+<li>$\lambda\gt1$ 늘어남, $0\lt\lambda\lt1$ 줄어듦, <b>$\lambda\lt0$ 뒤집힘</b>, $\lambda=0$ 납작해짐(그 방향이 Ker).</li>
+<li>(a) 대칭: 고유축이 <b>서로 수직</b>, 단위원이 그 축 방향 타원으로. (b) 전단: 한 방향만 유지 → 고유벡터 부족 (대각화 불가). (c) 반사: 거울 위 $\lambda=1$, 수직 방향 $\lambda=-1$.</li>
+<li>$\det(A-\lambda I)=0$: $A$에서 $\lambda I$를 빼면 고유방향이 0으로 찌그러진다 → 넓이 배율 0.</li>
+<li>$\det A=\prod\lambda_i$: 넓이 배율 = 각 고유방향 배율의 곱. &nbsp;$\operatorname{tr}A=\sum\lambda_i$.</li>
+<li><b>대칭 + 반대칭</b>: $S$ = 수직 축들 따라 늘이기, $K$ = 돌리려는 성분 ($x^TKx=0$: 모든 벡터를 자기와 수직 방향으로 민다).</li>
+</ul>
+</div>
+
+<div class="lens alg"><div class="lh">대수적 해석</div>
+<div class="box def"><b class="tag">정의</b> $T(v)=\lambda v$ ($v\ne0$)이면 $v$는 고유벡터, $\lambda$는 고유값.</div>
+$$Ax=\lambda x\iff(A-\lambda I)x=0\iff x\in N(A-\lambda I)\ \Rightarrow\ \det(A-\lambda I)=0$$
+<div class="box thm"><b class="tag">사실</b> $\lambda$의 독립 고유벡터 수 $=\dim N(A-\lambda I)$</div>
+<div class="box ex"><b class="tag">예제</b>
+<ul>
+<li>반사 $\frac15\begin{bmatrix}-3&4\\4&3\end{bmatrix}$: $\lambda=1,\ (1,2)$ / $\lambda=-1,\ (2,-1)$</li>
+<li>$\begin{bmatrix}3&0\\0&1\end{bmatrix}$: $\lambda=3,1$, 고유벡터 2개</li>
+<li>$\begin{bmatrix}3&1\\0&3\end{bmatrix}$: $\lambda=3$ 중근, $A-3I$ nullity 1 → 고유벡터 1개 (전단 + 3배)</li>
+</ul></div>
+<p>2×2: $\lambda^2-\operatorname{tr}(A)\lambda+\det A=0$ → $\lambda_1+\lambda_2=\operatorname{tr}A$, $\lambda_1\lambda_2=\det A$.</p>
+<div class="box thm"><b class="tag">주의</b> $A+B$, $AB$의 고유값은 일반적으로 합·곱이 아니다. 같은 고유벡터를 공유할 때만 성립.</div>
+<div class="box thm"><b class="tag">정리</b> $A=S+K$, $S=\frac12(A+A^T)$, $K=\frac12(A-A^T)$로 유일하게 분해 (유일성: $A^T=S-K$).</div>
+</div>
+</section>
+
+<!-- ================= 7 ================= -->
+<section id="s-diag" data-grp="Ch 5 고유값">
+<h2>7. 대각화와 응용 <small>Aᵏ · 마르코프 · e<sup>At</sup></small></h2>
+<p class="oneline">고유벡터를 축으로 삼으면 $A$는 <b>축 방향 늘이기일 뿐</b>. $A=S\Lambda S^{-1}$ = 좌표 갈아타기 → 늘이기 → 되돌리기.</p>
+
+<div class="lens geo"><div class="lh">기하적 해석</div>
+<figure><img src="figs/f09-diagonalization.svg" alt="대각화 네 단계"></figure>
+<ul>
+<li>$S^{-1}$: 고유벡터가 좌표축이 되도록 갈아탄다. $\Lambda$: 각 축을 $\lambda_i$배. $S$: 원래 좌표로. 결과는 $A$를 바로 적용한 것과 같다.</li>
+<li>$A^k$: ③(늘이기)만 $k$번 → 고유방향으로 $\lambda^k$배. <b>$|\lambda|$가 큰 방향이 점점 지배하고, $|\lambda|\lt1$인 성분은 사라진다.</b></li>
+</ul>
+<figure><img src="figs/f10-markov.svg" alt="마르코프 연쇄가 정상상태로 수렴하는 그림"></figure>
+<ul>
+<li><b>마르코프</b>: $\lambda=1$ 방향(정상상태) 성분은 그대로, $\lambda=0.7$ 방향 성분은 매번 0.7배 → 어디서 시작해도 정상상태로 끌려간다.</li>
+</ul>
+<figure><img src="figs/f11-ode.svg" alt="미분방정식 위상도: 수축과 회전"></figure>
+<ul>
+<li><b>$e^{At}$</b> = 연속으로 흐르는 버전. 고유방향으로 $e^{\lambda t}$배: $\lambda\lt0$ 수축, $\lambda\gt0$ 팽창, <b>순허수면 회전</b>.</li>
+<li>왼쪽: $\lambda=-3$ 방향(초록) 성분이 먼저 사라지고, $\lambda=-1$ 방향(주황)을 따라 천천히 원점으로.</li>
+<li><b>실대칭</b>이면 고유축이 서로 수직이라 $S$가 회전(직교행렬 $Q$)이 된다.</li>
+</ul>
+</div>
+
+<div class="lens alg"><div class="lh">대수적 해석</div>
+<div class="box thm"><b class="tag">대각화</b> 독립 고유벡터 $n$개 ⇒ $A=S\Lambda S^{-1}$, $A^k=S\Lambda^kS^{-1}$</div>
+<h3>선형 차분방정식</h3>
+<p>$s_{t+2}+as_{t+1}+bs_t=0$ → $s_n=\lambda^n$ 대입 → $\lambda^2+a\lambda+b=0$ (서로 다른 실근 / 중근 / 켤레 복소근). 서로 다른 근이면 $s_n=c_1\lambda_1^n+c_2\lambda_2^n$.</p>
+<div class="box ex"><b class="tag">예제</b> $s_{t+2}-3s_{t+1}+2s_t=0$
+<p>$\lambda=1,2$, $\begin{bmatrix}s_1\\s_0\end{bmatrix}=\begin{bmatrix}2&1\\1&1\end{bmatrix}\begin{bmatrix}c_1\\c_2\end{bmatrix}$ → $s_n=(s_1-s_0)2^n+(2s_0-s_1)$</p>
+<p>행렬로: $u_k=(s_{k+1},s_k)$, $u_{k+1}=\begin{bmatrix}3&-2\\1&0\end{bmatrix}u_k$, $A=\begin{bmatrix}2&1\\1&1\end{bmatrix}\begin{bmatrix}2&0\\0&1\end{bmatrix}\begin{bmatrix}1&-1\\-1&2\end{bmatrix}$, $u_n=S\Lambda^nS^{-1}u_0$</p>
+</div>
+<p class="note">$n$차 점화식도 companion 행렬로 $u_{k+1}=Au_k$ 꼴.</p>
+<h3>마르코프</h3>
+<div class="box def"><b class="tag">정의</b> 열의 합이 1, $0\le a_{ij}\le1$. &nbsp;<b>정리</b>: 항상 $\lambda=1$을 가진다.</div>
+<div class="box ex"><b class="tag">예제</b> $A=\begin{bmatrix}0.8&0.1\\0.2&0.9\end{bmatrix}$: $\lambda=1,\ e_1=(1,2)$; $\lambda=0.7,\ e_2=(1,-1)$
+$$u(t)=\begin{bmatrix}1/3\\2/3\end{bmatrix}+\big(p_\alpha(0)-\tfrac13\big)(0.7)^t\begin{bmatrix}1\\-1\end{bmatrix}\to\begin{bmatrix}1/3\\2/3\end{bmatrix}$$
+</div>
+<p>실대칭: $A=Q\Lambda Q^T=\lambda_1e_1e_1^T+\dots+\lambda_ne_ne_n^T$</p>
+<h3>행렬 지수함수</h3>
+<div class="box def"><b class="tag">정의</b> $e^{At}=I+At+\frac{(At)^2}{2!}+\cdots$, &nbsp;$A=S\Lambda S^{-1}\Rightarrow e^{At}=Se^{\Lambda t}S^{-1}$</div>
+<div class="box thm"><b class="tag">성질</b>
+<ul>
+<li>$AB=BA$이면 $e^Ae^B=e^{A+B}$ (일반화: $C=BA-AB$가 $A,B$와 교환하면 $e^{A+B}=e^Ae^Be^{C/2}$)</li>
+<li>$e^{At}e^{-At}=I$, &nbsp;$\frac{d}{dt}e^{At}=Ae^{At}$ → $u'=Au$의 해 $u=e^{At}u(0)=c_1e^{\lambda_1t}x_1+c_2e^{\lambda_2t}x_2$, $c=S^{-1}u(0)$</li>
+</ul></div>
+<div class="box ex"><b class="tag">예제</b>
+<p>$A=\begin{bmatrix}-2&1\\1&-2\end{bmatrix}$: $\lambda=-1,(1,1)$; $\lambda=-3,(1,-1)$ → $u=c_1e^{-t}(1,1)+c_2e^{-3t}(1,-1)$</p>
+<p>회전 $\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}$: $\lambda=e^{\pm i\theta}$, $x_1=\frac1{\sqrt2}(1,-i)$, $x_2=\frac1{\sqrt2}(-i,1)$, $S^{-1}=S^H$. $\theta=\frac\pi2$이면 $u'=Au$의 해 $u(t)=\begin{bmatrix}\cos t&-\sin t\\\sin t&\cos t\end{bmatrix}u(0)$.</p>
+</div>
+<div class="box fix"><b class="tag">노트 수정</b> 회전행렬 $x_2$는 $(i,1)$이 아니라 $(-i,1)$. "$e^Te^B$" → $e^Ae^B$, "$Ae^t$" → $Ae^{At}$.</div>
+</div>
+</section>
+
+<!-- ================= 8 ================= -->
+<section id="s-cplx" data-grp="Ch 5 고유값">
+<h2>8. 복소행렬 <small>Hermitian · Unitary · Fourier</small></h2>
+<p class="oneline">Hermitian = 복소판 대칭 → 고유값은 <b>실수축</b>. Unitary = 복소판 회전 → 고유값은 <b>단위원</b>.</p>
+
+<div class="lens geo"><div class="lh">기하적 해석</div>
+<figure><img src="figs/f12-complex-plane.svg" alt="복소평면에서 행렬 종류별 고유값 위치"></figure>
+<ul>
+<li>고유값이 복소수 = 실수 공간에서 방향을 유지하는 축이 없다 = <b>회전 성분이 있다</b>.</li>
+<li><b>Hermitian</b>: 수직인 (복소) 축들 따라 <b>실수배</b> 늘이기만 → 고유값 실수, 고유벡터 수직.</li>
+<li><b>Unitary</b>: 길이를 보존하는 (복소) 회전 → 고유방향도 길이가 안 변하므로 $|\lambda|=1$.</li>
+<li><b>Fourier 행렬</b>: 단위원을 $n$등분한 점 $w^k$들로 만든 unitary 행렬.</li>
+</ul>
+</div>
+
+<div class="lens alg"><div class="lh">대수적 해석</div>
+<p>$A^H=\bar A^T$. 실수 → 복소: $x^Ty\to x^Hy$, $\|x\|^2=x^Hx$, 대칭 → Hermitian($A=A^H$), 직교 → Unitary($U^HU=I$).</p>
+<div class="box thm"><b class="tag">Hermitian</b> ① $x^HAx$ 실수 ② 고유값 실수 ③ $\lambda_1\ne\lambda_2$ ⇒ $x_1^Hx_2=0$
+<details><summary>증명</summary><ol>
+<li>$(x^HAx)^H=x^HAx$</li>
+<li>$\lambda=x^HAx/\|x\|^2$</li>
+<li>$x_1^HAx_2=\lambda_2x_1^Hx_2=\lambda_1x_1^Hx_2$ → $(\lambda_1-\lambda_2)x_1^Hx_2=0$</li>
+</ol></details></div>
+<div class="box thm"><b class="tag">Unitary</b> ① $\|Ux\|=\|x\|$ ② $|\lambda|=1$ ③ $\lambda_1\ne\lambda_2$ ⇒ $x_1^Hx_2=0$
+<details><summary>증명</summary><p>① $x^HU^HUx=x^Hx$ ② $\|Ux\|=|\lambda|\|x\|$ ③ $x_1^Hx_2=\bar\lambda_1\lambda_2x_1^Hx_2$, $\bar\lambda_1\lambda_2=1$이면 $\lambda_1=\lambda_2$</p></details></div>
+<div class="box ex"><b class="tag">Fourier</b> $F_n=\frac1{\sqrt n}\big[w^{jk}\big]_{j,k=0}^{n-1}$, &nbsp;$w=e^{i2\pi/n}$</div>
+<div class="box fix"><b class="tag">노트 수정</b> "$x^TAx$ is real" → $x^HAx$.</div>
+</div>
+</section>
+
+<!-- ================= 9 ================= -->
+<section id="s-equiv" data-grp="Ch 6 양의 정부호 이후">
+<h2>9. 분할과 동치관계</h2>
+<p class="oneline">동치관계 = 집합을 겹치지 않는 칸으로 나누기. <span class="key">같은 칸 = "본질적으로 같은 것".</span></p>
+<div class="lens geo"><div class="lh">기하적 해석</div>
+<ul>
+<li>분할 = 집합에 칸막이를 쳐서 겹침·빈틈 없이 나눈 것. 같은 칸에 있으면 동치, 칸 하나 = 동치류.</li>
+<li>뒤에 나오는 두 동치관계의 "칸"이 뜻하는 것:
+<ul>
+<li><b>닮음</b>의 칸 하나 = 같은 변환을 여러 좌표계로 적은 행렬들 (뒤의 12절)</li>
+<li><b>합동</b>의 칸 하나 = 같은 모양의 이차형식 지형 — 그릇/안장/골짜기 (뒤의 12절)</li>
+</ul></li>
+</ul>
+</div>
+<div class="lens alg"><div class="lh">대수적 해석</div>
+<div class="box def"><b class="tag">정의</b>
+<ul>
+<li>분할: $\bigcup A_i=S$, $A_i\cap A_j=\emptyset$</li>
+<li>이항관계 = $S\times S$의 부분집합. 동치관계 = 반사 $a\sim a$ / 대칭 / 추이</li>
+<li>동치류, 대표원 집합 (각 동치류에서 하나씩)</li>
+</ul></div>
+<div class="box thm"><b class="tag">정리</b> 분할 ⇔ 동치관계 (서로가 서로를 만든다)</div>
+<div class="box ex"><b class="tag">예제</b> $\mathbb Z$의 홀/짝 = mod 2 동치. &nbsp;0·1 2×2 행렬의 $\det$ 같음: 대표원 $\left\{\begin{bmatrix}0&0\\0&0\end{bmatrix},\begin{bmatrix}1&0\\0&1\end{bmatrix},\begin{bmatrix}0&1\\1&0\end{bmatrix}\right\}$</div>
+</div>
+</section>
+
+<!-- ================= 10 ================= -->
+<section id="s-pd" data-grp="Ch 6 양의 정부호 이후">
+<h2>10. 양의 정부호 <small>Positive Definite</small></h2>
+<p class="oneline">$x^TAx$ = 원점에서 $x$ 방향의 높이. <span class="key">어느 방향으로 가도 올라가면(그릇) 양의 정부호.</span></p>
+
+<div class="lens geo"><div class="lh">기하적 해석</div>
+<figure><img src="figs/f13-positive-definite.svg" alt="양의 정부호, 부정부호, 준정부호의 등고선"></figure>
+<ul>
+<li>$f(x)=x^TAx$를 지형으로 보면 등고선의 <b>축 = 고유벡터</b>, 그 방향의 <b>가파름 = 고유값</b>.</li>
+<li>(a) 모든 고유값 $\gt0$ → 모든 방향 오르막 = <b>그릇</b> (등고선 타원) = P.D.</li>
+<li>(b) 음수 고유값이 있으면 그 방향은 내리막 = <b>안장</b>. (c) 고유값 0이면 평평한 <b>골짜기</b> = 준정부호.</li>
+<li>판정법 3개를 지형으로 읽으면: ① 모든 고유축이 오르막 ② 좌상단 부분공간(일부 좌표만 움직이기)으로 잘라도 그릇 ③ 소거하면 $\sum d_ky_k^2$ (제곱의 합) 꼴.</li>
+<li>$A=R^TR$: $x^TAx=\|Rx\|^2$ = "$R$로 변형한 공간에서의 길이²" → 항상 양수.</li>
+<li>또 $x^TAx=\langle x,Ax\rangle\gt0$ ⇒ <b>$Ax$와 $x$의 각도가 90° 미만</b>: 어떤 벡터도 반대쪽으로 꺾지 않는다.</li>
+</ul>
+</div>
+
+<div class="lens alg"><div class="lh">대수적 해석</div>
+<div class="box def"><b class="tag">정의</b> 실대칭 $A$, $x^TAx=\sum\sum a_{ij}x_ix_j\gt0$ ($\forall x\ne0$). Hermitian이면 $x^HAx$.</div>
+<div class="box thm"><b class="tag">판정법</b> P.D. ⇔ ① 모든 $\lambda_i\gt0$ ⇔ ② 모든 $\det A_k\gt0$ ⇔ ③ 모든 피벗 $d_k\gt0$
+<details><summary>증명 흐름</summary><ul>
+<li>P.D.⇒①: $x^TAx=\lambda\|x\|^2\gt0$</li>
+<li>①⇒P.D.: $A=Q\Lambda Q^T$, $x=\sum c_ix_i$ → $x^TAx=\sum\lambda_ic_i^2\gt0$</li>
+<li>P.D.⇒②: $x=(x_k,0)$ → $x_k^TA_kx_k\gt0$ → $A_k$ P.D. → 고유값 양수 → $\det A_k\gt0$</li>
+<li>③⇒P.D.: $A=LDL^T$ → $x^TAx=\sum d_ky_k^2$, $y=L^Tx$</li>
+</ul></details></div>
+<div class="box thm"><b class="tag">정리</b> P.D. ⇔ $A=R^TR$ ($R$ 가역), $R=\sqrt\Lambda Q^T$. &nbsp;$A,B$ P.D. ⇒ $A+B$ P.D.</div>
+<div class="box ex"><b class="tag">예제</b> $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$: $\lambda=3,1$ → $R=\frac1{\sqrt2}\begin{bmatrix}\sqrt3&\sqrt3\\1&-1\end{bmatrix}$, $R^TR=A$ <span class="note">(위 그림 (a))</span></div>
+</div>
+</section>
+
+<!-- ================= 11 ================= -->
+<section id="s-svd" data-grp="Ch 6 양의 정부호 이후">
+<h2>11. 특이값 분해 <small>SVD</small></h2>
+<p class="oneline"><span class="key">어떤 행렬이든 회전 → 축 방향 늘이기 → 회전.</span> 단위원은 항상 타원이 된다.</p>
+
+<div class="lens geo"><div class="lh">기하적 해석</div>
+<figure><img src="figs/f14-svd.svg" alt="SVD 네 단계: 원이 타원이 되는 과정"></figure>
+<ul>
+<li>$V^T$: 입력에서 특별한 수직 방향 $v_1,v_2$를 좌표축으로 돌린다. $\Sigma$: 축 방향으로 $\sigma_1,\sigma_2$배. $U$: 출력 방향으로 돌린다(뒤집는다).</li>
+<li><b>$\sigma_i$ = 타원 반지름</b>, <b>$u_i$ = 타원 축 방향</b>, <b>$v_i$ = 타원 축으로 가는 입력 방향</b> ($Av_i=\sigma_iu_i$).</li>
+<li>고유분해와의 차이: 고유벡터는 <b>같은 방향</b>을 유지하지만 (직교가 아닐 수도 있음), SVD는 <b>입력의 직교축을 출력의 다른 직교축</b>으로 보낸다. 그래서 어떤 행렬에도 존재한다.</li>
+<li>$\sigma=0$인 방향 = 납작해지는 방향 = $N(A)$. 5절의 큰 그림과 같은 이야기: $v_1..v_r$은 $R(A)$, $u_1..u_r$은 $C(A)$의 직교 기저.</li>
+<li>왜 $A^TA$의 고유벡터? $\|Ax\|^2=x^TA^TAx$이므로 $A^TA$의 고유축이 "가장 많이/적게 늘어나는 방향" = 타원 축으로 가는 방향.</li>
+</ul>
+</div>
+
+<div class="lens alg"><div class="lh">대수적 해석</div>
+$$A=U\Sigma V^T\ \ (m\times m)(m\times n)(n\times n)\iff AV=U\Sigma,\qquad Av_i=\sigma_iu_i$$
+<table>
+<tr><th>$v_1..v_r$</th><td>$R(A)$</td><th>$v_{r+1}..v_n$</th><td>$N(A)$</td></tr>
+<tr><th>$u_1..u_r$</th><td>$C(A)$</td><th>$u_{r+1}..u_m$</th><td>$N(A^T)$</td></tr>
+</table>
+<div class="box thm"><b class="tag">Lemma</b>
+<ol>
+<li>$A^TA$, $AA^T$는 실대칭</li>
+<li>실대칭(normal)이면 직교 고유벡터 $n$개, $A=S\Lambda S^T$ (이게 그대로 SVD 꼴)</li>
+<li>$A^TA$와 $AA^T$는 0 아닌 고유값이 같다</li>
+</ol></div>
+<div class="box thm"><b class="tag">구하는 법</b> $A^TA=V\Sigma^T\Sigma V^T$, $AA^T=U\Sigma\Sigma^TU^T$ → $V$ = $A^TA$ 고유벡터, $\sigma$ = 고유값의 <b>양의</b> 제곱근, $u_i=Av_i/\sigma_i$ (부호 꼬임 방지)</div>
+<div class="box ex"><b class="tag">예제 1</b> $A=\begin{bmatrix}2&2\\-1&1\end{bmatrix}$ <span class="note">(위 그림)</span>
+<p>$A^TA=\begin{bmatrix}5&3\\3&5\end{bmatrix}$ → $\lambda=8,2$, $v_1=\frac1{\sqrt2}(1,1)$, $v_2=\frac1{\sqrt2}(1,-1)$, $u_1=(1,0)$, $u_2=(0,-1)$</p>
+$$A=\begin{bmatrix}1&0\\0&-1\end{bmatrix}\begin{bmatrix}\sqrt8&0\\0&\sqrt2\end{bmatrix}\frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}$$
+<p class="note">$A$의 고유값은 $\frac{3\pm i\sqrt7}2$ — 특이값과 다르다.</p></div>
+<div class="box ex"><b class="tag">예제 2</b> $A=\begin{bmatrix}2&2\\1&1\end{bmatrix}$ (rank 1) <span class="note">(5절 그림과 같은 행렬)</span>
+$$\begin{bmatrix}2&2\\1&1\end{bmatrix}\frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}=\frac1{\sqrt5}\begin{bmatrix}2&1\\1&-2\end{bmatrix}\begin{bmatrix}\sqrt{10}&0\\0&0\end{bmatrix}$$
+<p class="note">$\sigma_2=0$ → 단위원이 타원이 아니라 선분으로 납작해짐.</p></div>
+<div class="box fix"><b class="tag">노트 수정</b> 예제 1: $A$ 첫 줄 오타, $U=\operatorname{diag}(1,-1)$ (노트는 $I$). 예제 2: $V$ 둘째 열 $(1,-1)/\sqrt2$, $C(A)$는 $(2,1)$ 방향, $(1,-1)$은 $N(A)$.</div>
+</div>
+</section>
+
+<!-- ================= 12 ================= -->
+<section id="s-cong" data-grp="Ch 6 양의 정부호 이후">
+<h2>12. 합동변환과 닮음변환</h2>
+<p class="oneline">닮음 = 같은 <b>변환</b>을 다른 좌표로. 합동 = 같은 <b>지형(이차형식)</b>을 다른 좌표로.</p>
+
+<div class="lens geo"><div class="lh">기하적 해석</div>
+<figure><img src="figs/f15-similarity.svg" alt="같은 변환을 두 좌표계에서 본 그림"></figure>
+<ul>
+<li><b>닮음</b> $B=M^{-1}AM$: 화살표($x$, $Ax$)는 그대로고 눈금(격자)만 바꿨다. 행렬 숫자는 달라도 <b>좌표와 무관한 성질</b>(고유값, det, trace)은 같다.</li>
+<li>고유벡터 좌표로 바꾸면 가장 단순한 모양(대각)이 된다 = 대각화.</li>
+<li><b>합동</b> $A=P^TBP$: 지형 $x^TBx$를 $P$로 늘이고 기울여 본 것. 타원이 길쭉해지거나 기울어질 수는 있지만 <b>그릇은 그릇, 안장은 안장</b>이다.</li>
+<li>즉 오르막 방향 수 $p$, 내리막 $m$, 평지 $z$는 좌표를 바꿔도 안 변한다 (관성 법칙). 그래서 P.D. ⇔ 모든 방향 오르막 ⇔ $p=n$.</li>
+</ul>
+</div>
+
+<div class="lens alg"><div class="lh">대수적 해석</div>
+<div class="box def"><b class="tag">합동</b> 실대칭 $A,B$, 가역 $P$로 $A=P^TBP$. 동치관계: 반사 $A=I^TAI$, 대칭 $B=(P^{-1})^TAP^{-1}$, 추이 $A=(QP)^TC(QP)$.</div>
+<div class="box def"><b class="tag">CNF</b> $\begin{bmatrix}I_p&&\\&-I_m&\\&&0_z\end{bmatrix}$ <span class="note">(노트에 빈칸이라 표준 형태로 채움)</span></div>
+<div class="box thm"><b class="tag">정리</b> $A\sim B\iff A_{CNF}=B_{CNF}$ (같은 $p,m,z$). P.D. $\iff p=n$, &nbsp;준정부호 $\iff m=0$.</div>
+<div class="box def"><b class="tag">닮음</b> 가역 $M$으로 $B=M^{-1}AM$ (동치관계)</div>
+<div class="box thm"><b class="tag">정리</b>
+<ol>
+<li>$A,B$ 고유값 같음. $By=\lambda y\iff A(My)=\lambda(My)$ → $A$의 고유벡터 $x=My$</li>
+<li>같은 선형변환을 다른 기저로: $x\xrightarrow{M}Mx\xrightarrow{A}AMx\xrightarrow{M^{-1}}Bx$</li>
+</ol></div>
+</div>
+</section>
+
+<!-- ================= 13 ================= -->
+<section id="s-schur" data-grp="Ch 6 양의 정부호 이후">
+<h2>13. Schur 삼각화</h2>
+<p class="oneline">고유벡터가 모자라도 할 수 있는 최선: <span class="key">직교 좌표축을 잘 골라 계단식으로 가둔다.</span></p>
+<div class="lens geo"><div class="lh">기하적 해석</div>
+<ul>
+<li>직교축 $q_1,q_2,q_3,\dots$를 이렇게 고른다:
+<ul>
+<li>$q_1$ 방향은 변환 후에도 $q_1$ 방향 (고유벡터)</li>
+<li>$q_1,q_2$ 평면은 변환 후에도 그 평면 안</li>
+<li>$q_1,q_2,q_3$ 공간은 그 안 … (계단처럼 갇힘)</li>
+</ul></li>
+<li><b>상삼각</b> = "$j$번째 축은 처음 $j$개 축 범위 안에서만 움직인다". 대각 성분은 각 계단에서 새로 늘어나는 배율 = 고유값.</li>
+<li>대각화는 고유축들이 수직이 아닐 수 있지만 Schur는 축을 <b>직교로</b> 잡는다 (unitary). 대신 완전한 대각이 아니라 삼각.</li>
+<li>예제 2처럼 고유벡터가 1개뿐(전단 섞임)이어도 항상 가능하다.</li>
+</ul>
+</div>
+<div class="lens alg"><div class="lh">대수적 해석</div>
+<div class="box thm"><b class="tag">정리</b> 모든 $A$에 대해 unitary $U$가 있어 $U^HAU=T$ (상삼각), $T$의 대각 = $A$의 고유값.</div>
+<p><b>방법</b>: ① 고유값 $\lambda_1$, 단위 고유벡터 $w_1$ ② $w_1$을 첫 열로 하는 unitary $W$ (G-S로 채움) ③ $W^HAW=\begin{bmatrix}\lambda_1&*\\0&A_1\end{bmatrix}$ → $A_1$에 반복</p>
+<div class="box ex"><b class="tag">예제 1</b> $A=\begin{bmatrix}1&2&0\\2&1&1\\0&0&2\end{bmatrix}$, $\lambda=3,-1,2$
+<p>$w_1=\frac1{\sqrt2}(1,1,0)$, $w_2=\frac1{\sqrt2}(1,-1,0)$, $w_3=(0,0,1)$ → $W^HAW=\begin{bmatrix}3&0&\frac1{\sqrt2}\\0&-1&-\frac1{\sqrt2}\\0&0&2\end{bmatrix}$</p>
+<p class="note">노트 첫 줄 $\begin{bmatrix}1&1&0\\\cdots\end{bmatrix}$은 오타.</p></div>
+<div class="box ex"><b class="tag">예제 2</b> $A=\begin{bmatrix}2&5&1\\0&4&2\\0&-2&0\end{bmatrix}$, $(2-\lambda)^3$ → $\lambda=2$ 삼중근, 고유벡터 $(1,0,0)$뿐
+<p>$W=I$ → $A_1=\begin{bmatrix}4&2\\-2&0\end{bmatrix}$, $v_1=\frac1{\sqrt2}(1,-1)$, $v_2=\frac1{\sqrt2}(1,1)$ → $V_1^HA_1V_1=\begin{bmatrix}2&4\\0&2\end{bmatrix}$</p>
+$$V=\begin{bmatrix}1&0&0\\0&\frac1{\sqrt2}&\frac1{\sqrt2}\\0&-\frac1{\sqrt2}&\frac1{\sqrt2}\end{bmatrix},\qquad V^HAV=\begin{bmatrix}2&\frac4{\sqrt2}&\frac6{\sqrt2}\\0&2&4\\0&0&2\end{bmatrix}$$
+</div>
+</div>
+</section>
+
+<!-- ================= 14 ================= -->
+<section id="s-spec" data-grp="Ch 6 양의 정부호 이후">
+<h2>14. 스펙트럼 정리</h2>
+<p class="oneline">대칭행렬 = <b>서로 수직인 축들을 따라 늘이기만</b> 하는 변환 (회전·전단 없음).</p>
+<div class="lens geo"><div class="lh">기하적 해석</div>
+<figure><img src="figs/f16-spectral.svg" alt="스펙트럼 분해: 각 축으로의 그림자를 λ배 해서 더하기"></figure>
+<ul>
+<li>$Ax$ 계산 = $x$를 각 고유축에 수직으로 비추고(그림자), 각각 $\lambda_i$배 해서 다시 더하기.</li>
+<li>$q_iq_i^T$ = $q_i$축으로의 <b>사영행렬</b> (3절). 그래서 $A=\sum\lambda_iq_iq_i^T$ = "사영 × 배율"의 합.</li>
+<li>7절 대각화 그림에서 $S$가 회전(직교)인 경우가 바로 이것.</li>
+</ul>
+</div>
+<div class="lens alg"><div class="lh">대수적 해석</div>
+<div class="box thm"><b class="tag">정리</b> $A=A^T$ ⇒ $A=Q\Lambda Q^T$ ($Q$ 직교). &nbsp;$A=A^H$ ⇒ $A=U\Lambda U^H$ ($U$ unitary).
+$$A=\lambda_1u_1u_1^H+\lambda_2u_2u_2^H+\dots+\lambda_nu_nu_n^H$$</div>
+<div class="box ex"><b class="tag">예제</b> $A=\begin{bmatrix}0&1&0\\1&0&0\\0&0&1\end{bmatrix}$: $\lambda=1,1,-1$
+$$A=\tfrac12\begin{bmatrix}1\\1\\0\end{bmatrix}\begin{bmatrix}1&1&0\end{bmatrix}+\begin{bmatrix}0\\0\\1\end{bmatrix}\begin{bmatrix}0&0&1\end{bmatrix}-\tfrac12\begin{bmatrix}1\\-1\\0\end{bmatrix}\begin{bmatrix}1&-1&0\end{bmatrix}$$
+<p class="note">기하: $x=y$ 평면 방향과 $z$축은 그대로, $(1,-1,0)$ 방향만 뒤집음 = $x=y$ 평면에 대한 반사.</p></div>
+</div>
+</section>
+
+<!-- ================= 15 ================= -->
+<section id="s-normal" data-grp="Ch 6 양의 정부호 이후">
+<h2>15. Normal 행렬</h2>
+<p class="oneline">normal = 수직인 (복소) 축들을 따라 <b>복소수배</b>(= 늘이기 + 회전) 하는 변환.</p>
+<div class="lens geo"><div class="lh">기하적 해석</div>
+<ul>
+<li>대칭(실수배만)을 일반화: 각 수직 축에서 늘이기에 더해 <b>회전</b>도 허용. 회전, 반사, 대칭, 반대칭이 모두 여기 들어간다.</li>
+<li>normal이 <b>아닌</b> 대표: 전단 $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ — 고유방향이 하나뿐이라 수직 축 분해가 안 된다.</li>
+<li>$\|Ax\|=\|A^Hx\|$: $A$와 $A^H$가 같은 축에서 같은 크기로 늘리고, 회전 방향만 반대.</li>
+<li>2×2 실수 $\begin{bmatrix}a&b\\-b&a\end{bmatrix}$ = <b>복소수 곱셈</b> = 회전 + $\sqrt{a^2+b^2}$배 확대. 아래 표가 그 대응이다.</li>
+</ul>
+</div>
+<div class="lens alg"><div class="lh">대수적 해석</div>
+<div class="box def"><b class="tag">정의</b> $NN^H=N^HN$</div>
+<div class="box thm"><b class="tag">정리</b> normal ⇔ 직교하는 독립 고유벡터 $n$개 ⇔ $U^HNU=\Lambda$ (unitary $U$)
+<details><summary>증명 흐름</summary>
+<p>(⇒) Schur $U^HAU=T$에서 귀납: $u_1..u_{k-1}$이 고유벡터면 $t_{jk}=u_j^HAu_k=(A^Hu_j)^Hu_k=\lambda_ju_j^Hu_k=0$ ($j\lt k$) → $Au_k=t_{kk}u_k$.</p>
+<p>(⇐) $AA^H=U\Lambda\Lambda^HU^H=U\Lambda^H\Lambda U^H=A^HA$.</p></details></div>
+<table>
+<tr><th>실수</th><th>복소수</th></tr>
+<tr><td>대칭 $A=A^T$</td><td>Hermitian $A=A^H$</td></tr>
+<tr><td>반대칭 $A=-A^T$</td><td>skew-Hermitian $A=-A^H$</td></tr>
+<tr><td>직교 $A^{-1}=A^T$</td><td>Unitary $A^{-1}=A^H$</td></tr>
+</table>
+<div class="box thm"><b class="tag">성질</b> $\|Ax\|=\|A^Hx\|$ · $A-cI$도 normal · $Ax=\lambda x\iff A^Hx=\bar\lambda x$ · $\lambda_1\ne\lambda_2$ ⇒ $x_1^Hx_2=0$</div>
+<div class="box thm"><b class="tag">2×2 실수 normal</b> 대칭 $\begin{bmatrix}a&b\\b&d\end{bmatrix}$, 반대칭 $\begin{bmatrix}0&b\\-b&0\end{bmatrix}$, 직교 $\frac1{\sqrt{a^2+b^2}}\begin{bmatrix}a&b\\-b&a\end{bmatrix}$, 및 실수배</div>
+</div>
+<h3>Final Remarks — 복소수 $c=a+bi$ ↔ $\begin{bmatrix}a&b\\-b&a\end{bmatrix}$</h3>
+<table>
+<tr><th>복소수</th><th>행렬</th><th>기하적 의미</th></tr>
+<tr><td>$|c|^2=a^2+b^2$</td><td>$\det=a^2+b^2$</td><td>넓이 배율 = 확대율²</td></tr>
+<tr><td>0 아님</td><td>가역</td><td>납작해지지 않음</td></tr>
+<tr><td>켤레 $a-bi$</td><td>$A^T$</td><td>반대 방향 회전</td></tr>
+<tr><td>단위원 ($|c|=1$)</td><td>직교 (unitary)</td><td>순수 회전</td></tr>
+<tr><td>실수 ($b=0$)</td><td>대칭</td><td>회전 없이 늘이기만</td></tr>
+<tr><td>양의 실수</td><td>양의 정부호</td><td>뒤집지 않고 늘이기만</td></tr>
+<tr><td>순허수 ($a=0$)</td><td>반대칭</td><td>90° 회전 (+ 배율)</td></tr>
+</table>
+</section>
+
+<!-- ================= 16 ================= -->
+<section id="s-sum" data-grp="요약">
+<h2>16. 한눈에 보기</h2>
+<h3>분해: 기하 ↔ 대수</h3>
+<table>
+<tr><th>분해</th><th>조건</th><th>기하적 의미</th></tr>
+<tr><td>$A=QR$</td><td>열 독립</td><td>열들을 직교축으로 다시 읽기 (계단식)</td></tr>
+<tr><td>$A=S\Lambda S^{-1}$</td><td>고유벡터 $n$개</td><td>고유축으로 갈아타 → 늘이기 → 되돌리기</td></tr>
+<tr><td>$A=Q\Lambda Q^T$</td><td>실대칭</td><td>수직 축 따라 늘이기만</td></tr>
+<tr><td>$A=U\Lambda U^H$</td><td>normal</td><td>수직 축 따라 늘이기 + 회전</td></tr>
+<tr><td>$A=UTU^H$</td><td>모든 정사각</td><td>직교축에서 계단식으로 가두기 (Schur)</td></tr>
+<tr><td>$A=U\Sigma V^T$</td><td>모든 행렬</td><td>회전 → 늘이기 → 회전, 원 → 타원</td></tr>
+<tr><td>$A=R^TR$</td><td>P.D.</td><td>$x^TAx$ = 변형된 공간의 길이²</td></tr>
+<tr><td>$B=M^{-1}AM$</td><td>닮음</td><td>같은 변환, 다른 좌표</td></tr>
+<tr><td>$A=P^TBP$</td><td>합동</td><td>같은 지형, 다른 좌표 ($p,m,z$ 보존)</td></tr>
+</table>
+<h3>행렬 종류: 기하 ↔ 고유값</h3>
+<table>
+<tr><th>종류</th><th>공간에 하는 일</th><th>고유값</th><th>고유벡터</th></tr>
+<tr><td>대칭 / Hermitian</td><td>수직 축 따라 늘이기</td><td>실수</td><td>수직</td></tr>
+<tr><td>직교 / Unitary</td><td>회전·반사</td><td>$|\lambda|=1$</td><td>수직</td></tr>
+<tr><td>양의 정부호</td><td>뒤집지 않고 늘이기 (그릇)</td><td>$\lambda\gt0$</td><td>수직</td></tr>
+<tr><td>사영 $P$</td><td>부분공간으로 누르기</td><td>1, 0</td><td>$C(P)$와 그 수직</td></tr>
+<tr><td>마르코프</td><td>확률 분포를 섞기</td><td>$\lambda=1$ 포함</td><td>$\lambda=1$ → 정상상태</td></tr>
+<tr><td>전단</td><td>한쪽으로 밀기</td><td>중복</td><td>부족 (대각화 불가)</td></tr>
+</table>
+<h3>공식</h3>
+<ul>
+<li>사영 $p=A(A^TA)^{-1}A^Tb$, 최소제곱 $A^TA\hat x=A^Tb$</li>
+<li>$\sum\lambda_i=\operatorname{tr}A$, $\prod\lambda_i=\det A$</li>
+<li>$A^k=S\Lambda^kS^{-1}$, $e^{At}=Se^{\Lambda t}S^{-1}$</li>
+<li>$\mathbb R^n=R(A)\oplus N(A)$, $\mathbb R^m=C(A)\oplus N(A^T)$</li>
+</ul>
+<p class="note" style="margin-top:24px">노트에 없는 기말 대비 항목: Ch 4 행렬식(성질·여인수·크래머 공식)과 HW3(coset·몫공간, 치환·sign)은 교재와 과제로 따로 보세요.</p>
+</section>
+</main>
+</div>
+
+<script>
+  const KEY = "la-final-progress";
+  const done = new Set(JSON.parse(localStorage.getItem(KEY) || "[]"));
+  const toc = document.getElementById("toc");
+  const secs = [...document.querySelectorAll("main section")];
+  let grp = "";
+  secs.forEach(s => {
+    if (s.dataset.grp !== grp) {
+      grp = s.dataset.grp;
+      const g = document.createElement("li"); g.className = "grp"; g.textContent = grp; toc.appendChild(g);
+    }
+    const h = s.querySelector("h2");
+    const li = document.createElement("li");
+    const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = done.has(s.id);
+    const a = document.createElement("a"); a.href = "#" + s.id; a.textContent = h.childNodes[0].textContent.trim();
+    li.append(cb, a); toc.appendChild(li);
+    const sync = () => li.classList.toggle("done", cb.checked);
+    cb.addEventListener("change", () => {
+      cb.checked ? done.add(s.id) : done.delete(s.id);
+      localStorage.setItem(KEY, JSON.stringify([...done])); sync(); prog();
+    });
+    sync();
+  });
+  function prog() {
+    document.getElementById("prog").textContent = `진도 ${done.size} / ${secs.length}`;
+    document.getElementById("bar").style.width = (100 * done.size / secs.length) + "%";
+  }
+  prog();
+  window.addEventListener("DOMContentLoaded", () => {
+    renderMathInElement(document.body, {
+      delimiters: [{left:"$$", right:"$$", display:true}, {left:"$", right:"$", display:false}],
+      throwOnError: false
+    });
+  });
+</script>
+</body>
+</html>
